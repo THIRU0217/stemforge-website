@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const tabs = [
-  { name: 'STEAM Lab', href: '#stem-lab', icon: 'ri-flask-line' },
+  { name: 'STEM Lab', href: '#stem-lab', icon: 'ri-flask-line' },
   { name: 'AI & Robotics', href: '#ai-robotics', icon: 'ri-robot-2-line' },
   { name: 'Workshops', href: '#workshops', icon: 'ri-lightbulb-line' },
 ];

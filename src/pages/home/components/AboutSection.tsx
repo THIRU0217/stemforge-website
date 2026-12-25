@@ -10,7 +10,8 @@ const focusAreas = [
 
 export default function AboutSection() {
   return (
-    <section id="about-us" className="section bg-paper">
+    <section id="about" className="section relative bg-paper">
+      <span id="about-us" className="absolute top-0" />
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12">
           <header className="lg:col-span-5">
@@ -23,7 +24,7 @@ export default function AboutSection() {
 
           <div className="lg:col-span-7">
             <p className="lead mb-6">
-              STEMForge Tech Labs is an education technology research and development company focused on building scalable, future-ready STEAM learning ecosystems for schools and institutions. We integrate Artificial Intelligence, Robotics, IoT, Data Science, and emerging technologies into structured academic frameworks aligned with national education standards.
+              STEMForge Tech Labs is a STEM education company in Puducherry. We do education technology research and development, focused on building scalable, future-ready STEAM learning ecosystems for schools and institutions. We integrate Artificial Intelligence, Robotics, IoT, Data Science, and emerging technologies into structured academic frameworks aligned with national education standards.
             </p>
             <p className="lead">
               Our model combines curriculum design, laboratory infrastructure, educator enablement, and outcome-based assessment to deliver measurable skill development. Expanding institutional partnerships, STEMForge Tech Labs is positioned to drive long-term impact in the K–12 and higher education skill development ecosystem.

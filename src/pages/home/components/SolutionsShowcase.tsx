@@ -9,7 +9,7 @@ import { scrollToSection } from '@/utils/scrollToSection';
 // The pictures are AI-generated illustrations, not photos of STEMForge labs or students.
 const solutions = [
   {
-    title: 'STEAM Lab Setup',
+    title: 'STEM Lab Setup',
     description: 'Complete infrastructure with hands-on learning modules',
     image: stemLab,
     alt: 'Students using microscopes and equipment at a long lab table',
@@ -41,7 +41,7 @@ const SolutionsShowcase = () => {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-14">
           <div>
             <h2 className="h2 mb-3">Our Solutions</h2>
-            <p className="lead">Comprehensive STEAM education solutions designed for Indian schools</p>
+            <p className="lead">Comprehensive STEM lab setup and STEAM education solutions designed for Indian schools</p>
           </div>
           <button type="button" onClick={() => scrollToSection('contact')} className="btn btn-ink">
             Contact Us

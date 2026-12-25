@@ -76,7 +76,7 @@ export default function WhySTEMForge() {
   ];
 
   return (
-    <section id="about" className="section bg-white">
+    <section className="section bg-white">
       <div className="wrap">
         <div className="mb-12 lg:mb-16">
           <p className="eyebrow">

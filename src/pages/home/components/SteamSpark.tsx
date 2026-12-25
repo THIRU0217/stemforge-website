@@ -18,9 +18,11 @@ const ALL = disciplines.map((_, i) => i);
  */
 export default function SteamSpark() {
   const diagramRef = useRef<HTMLDivElement>(null);
-  const [lit, setLit] = useState<number[]>(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? ALL : [],
-  );
+  const [lit, setLit] = useState<number[]>([]);
+  // Visitors who turn motion off see the finished diagram.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setLit(ALL);
+  }, []);
   const [active, setActive] = useState<number | null>(null);
 
   const light = (...indexes: number[]) =>

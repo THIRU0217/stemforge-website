@@ -78,7 +78,7 @@ export default function AIRoboticsLab() {
             </p>
             <h2 className="h2 mb-5">AI &amp; Robotics Lab</h2>
             <p className="lead mb-7 !text-mist">
-              Prepare students for the future with cutting-edge AI, robotics, and IoT technologies that develop critical thinking and innovation skills.
+              An AI and robotics lab for schools that prepares students for the future with cutting-edge AI, robotics and IoT technologies, developing critical thinking and innovation skills.
             </p>
 
             <Ticks

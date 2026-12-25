@@ -8,8 +8,9 @@ const pageLinks = [
   { to: '/solutions', label: 'Solutions' },
   { to: '/academic-integration', label: 'Academic Integration' },
   { to: '/testimonials', label: 'Testimonials' },
+  { to: '/blog/', label: 'Blog' },
 ];
-const HERO_PAGES = ['/', ...pageLinks.map((link) => link.to)];
+const HERO_PAGES = ['/', '/composite-skill-lab', ...pageLinks.map((link) => link.to)];
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -32,7 +33,9 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   // These pages open on a dark hero, so the navbar starts transparent with the light logo.
-  const overHero = HERO_PAGES.includes(pathname) && !isScrolled && !isMobileMenuOpen;
+  const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+  const isCurrent = (to: string) => (to === '/blog/' ? path.startsWith('/blog') : path === to);
+  const overHero = (HERO_PAGES.includes(path) || path.startsWith('/blog')) && !isScrolled && !isMobileMenuOpen;
   const ctaCls = overHero ? 'btn-white' : 'btn-ink';
 
   const goToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -75,7 +78,7 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 className={linkCls}
-                aria-current={pathname === link.to ? 'page' : undefined}
+                aria-current={isCurrent(link.to) ? 'page' : undefined}
               >
                 {link.label}
               </Link>
@@ -117,7 +120,7 @@ export default function Navbar() {
                 to={link.to}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="border-b border-line py-3 font-medium"
-                aria-current={pathname === link.to ? 'page' : undefined}
+                aria-current={isCurrent(link.to) ? 'page' : undefined}
               >
                 {link.label}
               </Link>

@@ -69,7 +69,7 @@ export default function TeacherEnablement() {
       <div className="wrap">
         <SectionHeading
           title="Empowering Educators to Lead the STEAM Revolution"
-          lead="Comprehensive training and continuous support to ensure teacher success and confidence"
+          lead="A STEM teacher training program with continuous support, so teachers succeed with confidence"
         />
 
         {/* Hub and spokes */}

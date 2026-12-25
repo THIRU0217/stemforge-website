@@ -159,7 +159,7 @@ export default function ContactSection() {
                         {['STEM Lab','AI & Robotics Lab','Innovation Workshops','Career Guidance'].map(opt => (
                           <label key={opt} className="flex items-center cursor-pointer">
                             <input type="checkbox" checked={formData.solutionsInterested.includes(opt)} onChange={() => handleCheckboxChange(opt)} className="h-5 w-5 cursor-pointer accent-ink" />
-                            <span className="ml-3 text-sm">{opt === 'STEM Lab' ? 'STEAM Lab' : opt}</span>
+                            <span className="ml-3 text-sm">{opt}</span>
                           </label>
                         ))}
                       </div>

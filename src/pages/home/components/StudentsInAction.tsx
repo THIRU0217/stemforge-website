@@ -58,7 +58,8 @@ function Tile({ tile, paused }: { tile: (typeof tiles)[number]; paused: boolean 
 export default function StudentsInAction() {
   const hasVideo = Object.keys(videos).length > 0;
   // With reduced motion or data saver the clips wait for the visitor to press play.
-  const [paused, setPaused] = useState(() => !motionAllowed());
+  const [paused, setPaused] = useState(false);
+  useEffect(() => setPaused(!motionAllowed()), []);
 
   return (
     <section id="students-in-action" className="border-t border-line bg-white" aria-labelledby="students-title">

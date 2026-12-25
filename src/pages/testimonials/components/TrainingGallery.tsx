@@ -128,12 +128,12 @@ export default function TrainingGallery() {
   const shown = galleryImages.filter((image) => !filter || image.category === filter);
 
   return (
-    <section className="section border-y border-line bg-white">
+    <section id="training" className="section border-y border-line bg-white">
       <div className="wrap">
         <SectionHeading
           eyebrow="Training in Action"
           title={<>Real Sessions. <span className="text-amber-text">Real Impact.</span></>}
-          lead="A curated look at STEMForge Tech Labs workshops, guest lectures, and hands-on training moments across institutions nationwide."
+          lead="Embedded systems workshops for engineering colleges, data analytics and Power BI training, guest lectures and school sessions across institutions nationwide."
         />
 
         {/* Press a category to filter; press it again to see everything. */}

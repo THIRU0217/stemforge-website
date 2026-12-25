@@ -1,1 +1,4 @@
 node_modules
+
+# Server bundle used while writing the HTML pages
+.ssr/

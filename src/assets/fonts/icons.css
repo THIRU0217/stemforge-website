@@ -104,6 +104,7 @@
 .ri-robot-2-line:before { content: "\f3d9"; }
 .ri-robot-line:before { content: "\f092"; }
 .ri-rocket-line:before { content: "\f096"; }
+.ri-search-line:before { content: "\f0d1"; }
 .ri-send-plane-fill:before { content: "\f0d9"; }
 .ri-sensor-line:before { content: "\f0dd"; }
 .ri-server-line:before { content: "\f0e0"; }
@@ -121,10 +122,12 @@
 .ri-tools-line:before { content: "\f21b"; }
 .ri-trophy-fill:before { content: "\f22e"; }
 .ri-trophy-line:before { content: "\f22f"; }
+.ri-twitter-x-line:before { content: "\f3e7"; }
 .ri-user-add-line:before { content: "\f25e"; }
 .ri-user-line:before { content: "\f264"; }
 .ri-user-star-line:before { content: "\f276"; }
 .ri-verified-badge-fill:before { content: "\f3e8"; }
 .ri-whatsapp-fill:before { content: "\f2bb"; }
+.ri-whatsapp-line:before { content: "\f2bc"; }
 .ri-wifi-line:before { content: "\f2c0"; }
 .ri-youtube-fill:before { content: "\f2d4"; }

@@ -1,0 +1,63 @@
+{
+  "holds": {
+      "/composite-skill-lab/#setup": {
+          "use": "/composite-skill-lab/#guidelines",
+          "until": "you confirm that STEMForge supplies labs to the CBSE specification"
+      },
+      "/locations/puducherry/#stem-lab": {
+          "use": "/solutions#stem-lab",
+          "until": "real projects and photos from Puducherry"
+      },
+      "/locations/puducherry/#robotics-lab": {
+          "use": "/solutions#ai-robotics",
+          "until": "real projects and photos from Puducherry"
+      },
+      "/locations/tamil-nadu/#robotics-lab": {
+          "use": "/solutions#ai-robotics",
+          "until": "real projects and photos from Tamil Nadu"
+      },
+      "/locations/chennai/#ai-lab": {
+          "use": "/solutions#ai-robotics",
+          "until": "real projects and photos from Chennai"
+      }
+  },
+  "keywords": [
+    {"id": 1, "keyword": "composite skill lab setup for CBSE schools", "priority": "High", "link": "/composite-skill-lab/#setup", "articles": ["A4"]},
+    {"id": 2, "keyword": "CBSE composite skill lab guidelines", "priority": "High", "link": "/composite-skill-lab/#guidelines", "articles": ["A4"]},
+    {"id": 3, "keyword": "composite skill lab equipment list", "priority": "High", "link": "/composite-skill-lab/#equipment", "articles": ["A5"]},
+    {"id": 4, "keyword": "composite skill lab cost", "priority": "High", "link": "/composite-skill-lab/#cost", "articles": ["A5"]},
+    {"id": 5, "keyword": "STEM lab setup for schools", "priority": "High", "link": "/solutions#stem-lab", "articles": ["A6"]},
+    {"id": 6, "keyword": "STEAM lab setup for schools", "priority": "High", "link": "/solutions#stem-lab", "articles": ["A7"]},
+    {"id": 7, "keyword": "robotics lab setup for schools", "priority": "High", "link": "/solutions#ai-robotics", "articles": ["A6"]},
+    {"id": 8, "keyword": "AI lab setup for schools", "priority": "High", "link": "/solutions#ai-robotics", "articles": ["A8"]},
+    {"id": 9, "keyword": "AI and robotics lab for schools", "priority": "High", "link": "/solutions#ai-robotics", "articles": ["A8"]},
+    {"id": 10, "keyword": "STEM lab setup company in India", "priority": "High", "link": "/#solutions", "articles": ["A6"]},
+    {"id": 11, "keyword": "robotics lab setup in Tamil Nadu", "priority": "High", "link": "/locations/tamil-nadu/#robotics-lab", "articles": ["A1"]},
+    {"id": 12, "keyword": "STEM lab setup in Puducherry", "priority": "High", "link": "/locations/puducherry/#stem-lab", "articles": ["A12"]},
+    {"id": 13, "keyword": "robotics lab setup in Pondicherry", "priority": "High", "link": "/locations/puducherry/#robotics-lab", "articles": ["A12"]},
+    {"id": 14, "keyword": "STEM education company in Puducherry", "priority": "High", "link": "/#about", "articles": ["A12"]},
+    {"id": 15, "keyword": "CBSE AI lab setup", "priority": "Medium", "link": "/solutions#ai-robotics", "articles": ["A3"]},
+    {"id": 16, "keyword": "robotics lab cost for schools", "priority": "Medium", "link": "/solutions#ai-robotics", "articles": ["A6"]},
+    {"id": 17, "keyword": "AI lab for schools in Chennai", "priority": "Medium", "link": "/locations/chennai/#ai-lab", "articles": ["A2"]},
+    {"id": 18, "keyword": "NEP 2020 STEAM education", "priority": "Medium", "link": "/academic-integration#nep-cbse", "articles": ["A7"]},
+    {"id": 19, "keyword": "experiential learning programs for schools", "priority": "Medium", "link": "/academic-integration#roadmap", "articles": ["A7"]},
+    {"id": 20, "keyword": "CBSE computational thinking and AI curriculum", "priority": "Medium", "link": "/academic-integration#nep-cbse", "articles": ["A3"]},
+    {"id": 21, "keyword": "AI curriculum for classes 3 to 8", "priority": "Medium", "link": "/academic-integration#nep-cbse", "articles": ["A3"]},
+    {"id": 22, "keyword": "robotics curriculum for schools", "priority": "Medium", "link": "/academic-integration#roadmap", "articles": ["A1"]},
+    {"id": 23, "keyword": "coding and AI classes in school curriculum", "priority": "Medium", "link": "/academic-integration#roadmap", "articles": ["A1"]},
+    {"id": 24, "keyword": "robotics teacher training for schools", "priority": "Medium", "link": "/solutions#teacher-training", "articles": ["A9"]},
+    {"id": 25, "keyword": "AI training for school teachers", "priority": "Medium", "link": "/solutions#teacher-training", "articles": ["A3", "A9"]},
+    {"id": 26, "keyword": "STEM teacher training program", "priority": "Medium", "link": "/solutions#teacher-training", "articles": ["A9"]},
+    {"id": 27, "keyword": "robotics workshop for school students", "priority": "Medium", "link": "/solutions#workshops", "articles": ["A10"]},
+    {"id": 28, "keyword": "AI workshop for school students", "priority": "Medium", "link": "/solutions#workshops", "articles": ["A10"]},
+    {"id": 29, "keyword": "IoT workshop for students", "priority": "Medium", "link": "/solutions#workshops", "articles": ["A10"]},
+    {"id": 30, "keyword": "robotics hackathon for schools", "priority": "Low", "link": "/solutions#workshops", "articles": ["A10"]},
+    {"id": 31, "keyword": "design thinking workshop for schools", "priority": "Low", "link": "/solutions#workshops", "articles": ["A7"]},
+    {"id": 32, "keyword": "embedded systems workshop for engineering colleges", "priority": "Low", "link": "/testimonials#training", "articles": ["A11"]},
+    {"id": 33, "keyword": "Raspberry Pi workshop for college students", "priority": "Low", "link": "/testimonials#training", "articles": ["A11"]},
+    {"id": 34, "keyword": "data analytics Python workshop for colleges", "priority": "Low", "link": "/testimonials#training", "articles": ["A11"]},
+    {"id": 35, "keyword": "Power BI corporate training in Chennai", "priority": "Low", "link": "/testimonials#training", "articles": ["A11"]},
+    {"id": 36, "keyword": "STEMForge Tech Labs", "priority": "High", "link": "/", "articles": ["all"]},
+    {"id": 37, "keyword": "Stem Forge Tech Labs", "priority": "Medium", "link": "/", "articles": ["all"]}
+  ]
+}

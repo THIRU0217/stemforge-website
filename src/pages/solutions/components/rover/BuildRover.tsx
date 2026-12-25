@@ -25,7 +25,9 @@ const PINNED_TOP = 150;
  * Elsewhere, and until the model has arrived, the picture of the finished rover is shown.
  */
 export default function BuildRover() {
-  const [enabled] = useState(canRunLiveScene);
+  // Decided after the first draw, so the pre-written page and the browser start the same.
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => setEnabled(canRunLiveScene()), []);
   const [live, setLive] = useState(false);
   const [progress, setProgress] = useState(1);
   const trackRef = useRef<HTMLDivElement>(null);

@@ -87,7 +87,7 @@ export default function InnovationWorkshops() {
         <SectionHeading
           eyebrow="Hands-On Learning"
           title="Innovation Workshops & Programs"
-          lead="Intensive bootcamps and hackathons that foster creativity, teamwork, and real-world problem-solving skills"
+          lead="Robotics and AI workshops for school students: intensive bootcamps and hackathons that foster creativity, teamwork and real-world problem-solving"
         />
 
         <ul ref={trackRef} onScroll={onScroll} className="-mx-1 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-4 pt-1">

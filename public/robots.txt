@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Allow: /solutions
-Allow: /academic-integration
-Allow: /testimonials
-Disallow: /404
-
-Sitemap: https://example.com/sitemap.xml

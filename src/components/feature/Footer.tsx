@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import logoStacked from '@/assets/brand/stemforge-stacked-on-dark.svg';
+import FooterKeywords from './FooterKeywords';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -30,16 +31,18 @@ export default function Footer() {
   };
 
   const solutionsLinks = [
-    { label: 'STEAM Lab Setup', path: '/solutions', sectionId: 'stem-lab' },
+    { label: 'STEM Lab Setup', path: '/solutions', sectionId: 'stem-lab' },
     { label: 'AI & Robotics Lab', path: '/solutions', sectionId: 'ai-robotics' },
     { label: 'Academic Integration', path: '/academic-integration' },
     { label: 'Innovation Workshops', path: '/solutions', sectionId: 'workshops' },
+    { label: 'Composite Skill Lab Guide', path: '/composite-skill-lab/' },
   ];
 
   const companyLinks = [
     { label: 'About Us', path: '/', sectionId: 'about' },
     { label: 'Solutions', path: '/solutions' },
     { label: 'Academic Integration', path: '/academic-integration' },
+    { label: 'Blog', path: '/blog/' },
     { label: 'Contact Us', path: '/', sectionId: 'contact' },
   ];
 
@@ -138,6 +141,8 @@ export default function Footer() {
           </div>
         </div>
 
+        <FooterKeywords />
+
         {/* Trust & Certification Badges */}
         <div className="mb-10 border-t border-white/10 pt-10">
           <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.14em] text-mist">
@@ -160,13 +165,10 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-6">
           <div className="flex flex-col items-center justify-between gap-4 text-sm text-mist sm:flex-row">
             <p>© {currentYear} STEMForge Tech Labs. All rights reserved.</p>
-            <div className="flex items-center gap-4">
-              <a href="#" className="whitespace-nowrap transition-colors hover:text-white">Privacy Policy</a>
-              <span aria-hidden="true">|</span>
-              <a href="#" className="whitespace-nowrap transition-colors hover:text-white">Terms of Service</a>
-              <span aria-hidden="true">|</span>
-              <a href="#" className="whitespace-nowrap transition-colors hover:text-white">Sitemap</a>
-            </div>
+            {/* Privacy and Terms links return when their text is supplied. */}
+            <a href="/sitemap.xml" className="whitespace-nowrap transition-colors hover:text-white">
+              Sitemap
+            </a>
           </div>
         </div>
       </div>

@@ -65,9 +65,9 @@ export default function STEMLab() {
               <Mark />
               Complete Infrastructure
             </p>
-            <h2 className="h2 mb-5">STEAM Lab Setup</h2>
+            <h2 className="h2 mb-5">STEM Lab Setup</h2>
             <p className="lead mb-7">
-              Transform your classroom into a state-of-the-art STEAM laboratory with hands-on learning experiences that bring textbook concepts to life.
+              Our STEM lab setup for schools turns your classroom into a state-of-the-art STEAM laboratory with hands-on learning experiences that bring textbook concepts to life.
             </p>
 
             <Ticks
@@ -95,7 +95,7 @@ export default function STEMLab() {
           <div className="relative order-first lg:order-last">
             <img
               src={labPhoto}
-              alt="STEAM Lab"
+              alt="STEM Lab"
               width={1100}
               height={856}
               loading="lazy"
@@ -118,7 +118,7 @@ export default function STEMLab() {
         </div>
 
         <div className="card p-6 md:p-10">
-          <h3 className="mb-8 text-2xl font-normal">What&apos;s Included in Your STEAM Lab</h3>
+          <h3 className="mb-8 text-2xl font-normal">What&apos;s Included in Your STEM Lab</h3>
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {labComponents.map((component) => (
               <li key={component} className="flex flex-col items-center gap-3 rounded-2xl bg-paper p-5 text-center text-sm font-semibold">

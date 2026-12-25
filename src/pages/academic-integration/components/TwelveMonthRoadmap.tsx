@@ -189,11 +189,12 @@ export default function TwelveMonthRoadmap() {
 
   return (
     <section id="integration" className="section relative z-10 -mt-11 rounded-t-panel bg-paper">
+      <span id="roadmap" className="absolute top-0" />
       <div className="wrap">
         <SectionHeading
           eyebrow="Structured Academic Integration Timeline"
           title="12-Month Partnership Model"
-          lead="Structured implementation with measurable milestones at every quarter"
+          lead="Experiential learning programs for schools, implemented quarter by quarter with measurable milestones"
         />
 
         <ol ref={listRef} className="relative space-y-8">

@@ -1,16 +1,10 @@
 import { BrowserRouter } from "react-router-dom";
-import { AppRoutes } from "./router";
-import Navbar from "./components/feature/Navbar";
-import ScrollToTop from "./components/feature/ScrollToTop";
-import Reveal from "./components/feature/Reveal";
+import Shell from "./Shell";
 
 function App() {
   return (
     <BrowserRouter basename={__BASE_PATH__}>
-      <ScrollToTop />
-      <Navbar />
-      <AppRoutes />
-      <Reveal />
+      <Shell />
     </BrowserRouter>
   );
 }

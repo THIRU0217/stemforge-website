@@ -18,7 +18,7 @@ export default function FAQSection() {
       category: 'Investment & ROI',
       questions: [
         {
-          q: 'What is the total investment required for STEAM lab setup?',
+          q: 'What is the total investment required for STEM lab setup?',
           a: 'The investment ranges from ₹8-25 Lakhs depending on the solution package (STEAM Lab, AI & Robotics Lab, or combined). This includes complete infrastructure, equipment, software licenses, teacher training, and first-year support. We offer flexible payment terms and customizable packages based on your school\'s specific needs and budget.'
         },
         {
