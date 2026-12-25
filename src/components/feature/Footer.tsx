@@ -163,13 +163,8 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-6">
-          <div className="flex flex-col items-center justify-between gap-4 text-sm text-mist sm:flex-row">
-            <p>© {currentYear} STEMForge Tech Labs. All rights reserved.</p>
-            {/* Privacy and Terms links return when their text is supplied. */}
-            <a href="/sitemap.xml" className="whitespace-nowrap transition-colors hover:text-white">
-              Sitemap
-            </a>
-          </div>
+          {/* Privacy and Terms links return when their text is supplied. */}
+          <p className="text-center text-sm text-mist sm:text-left">© {currentYear} STEMForge Tech Labs. All rights reserved.</p>
         </div>
       </div>
     </footer>
