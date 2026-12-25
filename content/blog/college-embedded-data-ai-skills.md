@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: ai-robotics
 image_alt: "Illustration of people working at computers in a robotics lab"
-draft: true
+draft: false
 sources:
   - title: "STEMForge Tech Labs: Testimonials and training"
     url: "/testimonials"

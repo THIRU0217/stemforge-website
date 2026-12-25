@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: hero-solutions
 image_alt: "Abstract illustration of floating geometric shapes"
-draft: true
+draft: false
 sources:
   - title: "Government of Tamil Nadu: Revised Budget Speech 2026-27, 5 August 2026 (page 19)"
     url: "https://financedept.tn.gov.in/en/my-documents/2020/07/RBE-English_Speech_2026-27_Final-1.pdf?v=1"

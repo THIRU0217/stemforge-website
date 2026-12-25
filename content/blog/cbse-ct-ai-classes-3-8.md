@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: ai-robotics
 image_alt: "Illustration of people working at computers in a robotics lab"
-draft: true
+draft: false
 sources:
   - title: "CBSE Circular Acad-18/2026, 9 April 2026"
     url: "https://cbseacademic.nic.in/web_material/Circulars/2026/18_Circular_2026.pdf"

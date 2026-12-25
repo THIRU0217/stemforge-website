@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: school-branding
 image_alt: "Illustration of a modern school building"
-draft: true
+draft: false
 sources:
   - title: "CBSE Circular Skill-13/2026, 20 March 2026"
     url: "https://cbseacademic.nic.in/web_material/Circulars/2026/13_Circular_2026.pdf"

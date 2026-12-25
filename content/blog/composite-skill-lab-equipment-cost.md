@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: workshop-design
 image_alt: "Illustration of hands planning with sticky notes and building a circuit"
-draft: true
+draft: false
 sources:
   - title: "CBSE booklet: Guidelines for setting up Composite Skill Lab in Schools"
     url: "https://skilleducation.cbseit.in/web_material/handbooks_manuals/2026-2027/comp_skill_lab.pdf"

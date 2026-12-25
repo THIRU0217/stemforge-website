@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: hero-integration
 image_alt: "Abstract illustration of connected points of light"
-draft: true
+draft: false
 sources:
   - title: "Education Post: TN SPARK draft AI and robotics curriculum for Classes 6 to 10"
     url: "https://educationpost.in/news/education/schools/tn-spark-draft-ai-robotics-curriculum-classes-6-10"

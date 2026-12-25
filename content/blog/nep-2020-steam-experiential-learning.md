@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: hero-integration
 image_alt: "Abstract illustration of connected points of light"
-draft: true
+draft: false
 sources:
   - title: "National Education Policy 2020 (official copy, NCERT)"
     url: "https://ncert.nic.in/cncl/resources/pdf/NEP_Final_English_0.pdf"
