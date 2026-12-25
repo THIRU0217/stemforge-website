@@ -79,35 +79,39 @@ export default function ContactSection() {
   };
   const prevStep = () => { if (currentStep > 1) setCurrentStep(currentStep - 1); };
 
-  const inputCls = "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-600 focus:border-transparent text-sm";
+  const inputCls = "w-full rounded-full border border-slate/70 bg-cloud px-5 py-3 text-base focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink";
   const selectCls = `${inputCls} cursor-pointer`;
 
   return (
-    <section id="contact" className="py-24 bg-gradient-to-br from-teal-50 to-emerald-50 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Schedule Your Consultation</h2>
-          <p className="text-base text-gray-600 max-w-3xl mx-auto">
-            Take the first step towards transforming your school into a STEM innovation hub
+    <section id="contact" className="section bg-paper">
+      <div className="wrap">
+        <div className="mb-12 lg:mb-16">
+          <h2 className="h2 mb-4">Schedule Your Consultation</h2>
+          <p className="lead">
+            Take the first step towards transforming your school into a STEAM innovation hub
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-3xl p-10 border border-gray-100">
+            <div className="card p-6 md:p-10">
               {/* Progress */}
               <div className="mb-10">
                 <div className="flex items-center justify-between mb-4">
                   {[1, 2, 3, 4].map((step) => (
-                    <div key={step} className="flex items-center flex-1">
-                      <div className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm transition-all ${currentStep >= step ? 'bg-teal-600 text-white' : 'bg-gray-200 text-gray-500'}`}>
+                    <div key={step} className={`flex items-center ${step < 4 ? 'flex-1' : ''}`}>
+                      <div className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${currentStep >= step ? 'bg-spark text-ink' : 'bg-line text-slate'}`}>
                         {currentStep > step ? <i className="ri-check-line text-lg"></i> : step}
                       </div>
-                      {step < 4 && <div className={`flex-1 h-1 mx-2 transition-all ${currentStep > step ? 'bg-teal-600' : 'bg-gray-200'}`}></div>}
+                      {step < 4 && (
+                        <div className="flex-1 h-1 mx-2 overflow-hidden rounded-full bg-line">
+                          <div className={`h-full origin-left bg-spark transition-transform duration-500 ${currentStep > step ? 'scale-x-100' : 'scale-x-0'}`}></div>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
-                <div className="flex justify-between text-xs font-medium text-gray-500">
+                <div className="flex justify-between gap-2 text-xs font-medium text-slate">
                   <span>School Details</span><span>Requirements</span><span>Contact Info</span><span>Timeline</span>
                 </div>
               </div>
@@ -116,30 +120,30 @@ export default function ContactSection() {
                 {currentStep === 1 && (
                   <div className="space-y-5">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">School Name *</label>
-                      <input type="text" name="schoolName" value={formData.schoolName} onChange={handleInputChange} required className={inputCls} placeholder="Enter your school name" />
+                      <label htmlFor="cf-schoolName" className="block text-sm font-semibold mb-2">School Name *</label>
+                      <input id="cf-schoolName" type="text" name="schoolName" value={formData.schoolName} onChange={handleInputChange} required className={inputCls} placeholder="Enter your school name" />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Board Affiliation *</label>
-                      <select name="board" value={formData.board} onChange={handleInputChange} required className={selectCls}>
+                      <label htmlFor="cf-board" className="block text-sm font-semibold mb-2">Board Affiliation *</label>
+                      <select id="cf-board" name="board" value={formData.board} onChange={handleInputChange} required className={selectCls}>
                         <option value="">Select Board</option>
                         {['CBSE','ICSE','State Board','IB','Other'].map(b => <option key={b} value={b}>{b}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Student Strength *</label>
-                      <select name="studentStrength" value={formData.studentStrength} onChange={handleInputChange} required className={selectCls}>
+                      <label htmlFor="cf-studentStrength" className="block text-sm font-semibold mb-2">Student Strength *</label>
+                      <select id="cf-studentStrength" name="studentStrength" value={formData.studentStrength} onChange={handleInputChange} required className={selectCls}>
                         <option value="">Select Range</option>
                         {['Less than 500','500-1000','1000-2000','2000+'].map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Current STEM Infrastructure *</label>
+                      <label className="block text-sm font-semibold mb-2">Current STEAM Infrastructure *</label>
                       <div className="space-y-3">
                         {['None','Basic','Advanced'].map(opt => (
                           <label key={opt} className="flex items-center cursor-pointer">
-                            <input type="radio" name="currentInfrastructure" value={opt} checked={formData.currentInfrastructure === opt} onChange={handleInputChange} required className="w-4 h-4 text-teal-600 cursor-pointer" />
-                            <span className="ml-3 text-sm text-gray-700">{opt}</span>
+                            <input type="radio" name="currentInfrastructure" value={opt} checked={formData.currentInfrastructure === opt} onChange={handleInputChange} required className="h-5 w-5 cursor-pointer accent-ink" />
+                            <span className="ml-3 text-sm">{opt}</span>
                           </label>
                         ))}
                       </div>
@@ -150,26 +154,26 @@ export default function ContactSection() {
                 {currentStep === 2 && (
                   <div className="space-y-5">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Solutions Interested In * (Select all that apply)</label>
+                      <label className="block text-sm font-semibold mb-2">Solutions Interested In * (Select all that apply)</label>
                       <div className="space-y-3">
                         {['STEM Lab','AI & Robotics Lab','Innovation Workshops','Career Guidance'].map(opt => (
                           <label key={opt} className="flex items-center cursor-pointer">
-                            <input type="checkbox" checked={formData.solutionsInterested.includes(opt)} onChange={() => handleCheckboxChange(opt)} className="w-4 h-4 text-teal-600 rounded cursor-pointer" />
-                            <span className="ml-3 text-sm text-gray-700">{opt}</span>
+                            <input type="checkbox" checked={formData.solutionsInterested.includes(opt)} onChange={() => handleCheckboxChange(opt)} className="h-5 w-5 cursor-pointer accent-ink" />
+                            <span className="ml-3 text-sm">{opt === 'STEM Lab' ? 'STEAM Lab' : opt}</span>
                           </label>
                         ))}
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Budget Range *</label>
-                      <select name="budgetRange" value={formData.budgetRange} onChange={handleInputChange} required className={selectCls}>
+                      <label htmlFor="cf-budgetRange" className="block text-sm font-semibold mb-2">Budget Range *</label>
+                      <select id="cf-budgetRange" name="budgetRange" value={formData.budgetRange} onChange={handleInputChange} required className={selectCls}>
                         <option value="">Select Range</option>
                         {['5-10 Lakhs','10-20 Lakhs','20-30 Lakhs','30+ Lakhs'].map(b => <option key={b} value={b}>₹{b}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Implementation Timeline *</label>
-                      <select name="timeline" value={formData.timeline} onChange={handleInputChange} required className={selectCls}>
+                      <label htmlFor="cf-timeline" className="block text-sm font-semibold mb-2">Implementation Timeline *</label>
+                      <select id="cf-timeline" name="timeline" value={formData.timeline} onChange={handleInputChange} required className={selectCls}>
                         <option value="">Select Timeline</option>
                         <option value="Immediate">Immediate (Within 1 month)</option>
                         <option value="3 months">Within 3 months</option>
@@ -183,30 +187,30 @@ export default function ContactSection() {
                 {currentStep === 3 && (
                   <div className="space-y-5">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Principal/Decision Maker Name *</label>
-                      <input type="text" name="principalName" value={formData.principalName} onChange={handleInputChange} required className={inputCls} placeholder="Enter full name" />
+                      <label htmlFor="cf-principalName" className="block text-sm font-semibold mb-2">Principal/Decision Maker Name *</label>
+                      <input id="cf-principalName" type="text" name="principalName" value={formData.principalName} onChange={handleInputChange} required className={inputCls} placeholder="Enter full name" />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Designation *</label>
-                      <input type="text" name="designation" value={formData.designation} onChange={handleInputChange} required className={inputCls} placeholder="e.g., Principal, Director" />
+                      <label htmlFor="cf-designation" className="block text-sm font-semibold mb-2">Designation *</label>
+                      <input id="cf-designation" type="text" name="designation" value={formData.designation} onChange={handleInputChange} required className={inputCls} placeholder="e.g., Principal, Director" />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
-                      <input
+                      <label htmlFor="cf-email" className="block text-sm font-semibold mb-2">Email Address *</label>
+                      <input id="cf-email"
                         type="text" name="email" value={formData.email}
                         onChange={handleInputChange} onBlur={() => setEmailTouched(true)} required
-                        className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:border-transparent text-sm transition-colors ${emailError ? 'border-red-500 focus:ring-red-400 bg-red-50' : 'border-gray-300 focus:ring-teal-600'}`}
+                        className={`w-full rounded-full border px-5 py-3 text-base transition-colors focus:outline-none focus:ring-2 ${emailError ? 'border-red-600 bg-red-50 focus:ring-red-600' : 'border-slate/70 bg-cloud focus:border-ink focus:ring-ink'}`}
                         placeholder="your.email@school.com"
                       />
-                      {emailError && <p className="mt-1.5 flex items-center gap-1 text-sm text-red-600"><i className="ri-error-warning-fill"></i> Invalid email address</p>}
+                      {emailError && <p className="mt-1.5 flex items-center gap-1 text-sm text-red-700"><i className="ri-error-warning-fill"></i> Invalid email address</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
-                      <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required className={inputCls} placeholder="+91 98765 43210" />
+                      <label htmlFor="cf-phone" className="block text-sm font-semibold mb-2">Phone Number *</label>
+                      <input id="cf-phone" type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required className={inputCls} placeholder="+91 98765 43210" />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">School Address *</label>
-                      <textarea name="address" value={formData.address} onChange={handleInputChange} required rows={3} maxLength={500} className={inputCls} placeholder="Complete address with city and state"></textarea>
+                      <label htmlFor="cf-address" className="block text-sm font-semibold mb-2">School Address *</label>
+                      <textarea id="cf-address" name="address" value={formData.address} onChange={handleInputChange} required rows={3} maxLength={500} className={`${inputCls} !rounded-card`} placeholder="Complete address with city and state"></textarea>
                     </div>
                   </div>
                 )}
@@ -214,12 +218,12 @@ export default function ContactSection() {
                 {currentStep === 4 && (
                   <div className="space-y-5">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Preferred Consultation Date *</label>
-                      <input type="date" name="preferredDate" value={formData.preferredDate} onChange={handleInputChange} required min={new Date().toISOString().split('T')[0]} className={inputCls} />
+                      <label htmlFor="cf-preferredDate" className="block text-sm font-semibold mb-2">Preferred Consultation Date *</label>
+                      <input id="cf-preferredDate" type="date" name="preferredDate" value={formData.preferredDate} onChange={handleInputChange} required min={new Date().toISOString().split('T')[0]} className={inputCls} />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Preferred Time Slot *</label>
-                      <select name="preferredTime" value={formData.preferredTime} onChange={handleInputChange} required className={selectCls}>
+                      <label htmlFor="cf-preferredTime" className="block text-sm font-semibold mb-2">Preferred Time Slot *</label>
+                      <select id="cf-preferredTime" name="preferredTime" value={formData.preferredTime} onChange={handleInputChange} required className={selectCls}>
                         <option value="">Select Time</option>
                         <option value="9:00 AM - 11:00 AM">9:00 AM – 11:00 AM</option>
                         <option value="11:00 AM - 1:00 PM">11:00 AM – 1:00 PM</option>
@@ -228,38 +232,38 @@ export default function ContactSection() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Additional Notes</label>
-                      <textarea name="notes" value={formData.notes} onChange={handleInputChange} rows={4} maxLength={500} className={inputCls} placeholder="Any specific requirements or questions..."></textarea>
-                      <p className="text-xs text-gray-400 text-right mt-1">{formData.notes.length}/500</p>
+                      <label htmlFor="cf-notes" className="block text-sm font-semibold mb-2">Additional Notes</label>
+                      <textarea id="cf-notes" name="notes" value={formData.notes} onChange={handleInputChange} rows={4} maxLength={500} className={`${inputCls} !rounded-card`} placeholder="Any specific requirements or questions..."></textarea>
+                      <p className="text-xs text-slate text-right mt-1">{formData.notes.length}/500</p>
                     </div>
                   </div>
                 )}
 
-                <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100">
+                <div className="flex items-center justify-between mt-8 gap-3 border-t border-line pt-6">
                   {currentStep > 1 && (
-                    <button type="button" onClick={prevStep} className="px-5 py-2.5 border-2 border-gray-300 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-50 transition-all whitespace-nowrap cursor-pointer">
+                    <button type="button" onClick={prevStep} className="btn btn-outline whitespace-nowrap">
                       <i className="ri-arrow-left-line mr-1"></i> Back
                     </button>
                   )}
                   {currentStep < 4 ? (
-                    <button type="button" onClick={nextStep} className="ml-auto px-6 py-2.5 bg-teal-600 text-white text-sm font-semibold rounded-lg hover:bg-teal-700 transition-all whitespace-nowrap cursor-pointer">
+                    <button type="button" onClick={nextStep} className="btn btn-spark ml-auto whitespace-nowrap">
                       Next <i className="ri-arrow-right-line ml-1"></i>
                     </button>
                   ) : (
-                    <button type="submit" disabled={isSubmitting} className="ml-auto px-8 py-2.5 bg-teal-600 text-white text-sm font-semibold rounded-lg hover:bg-teal-700 transition-all whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button type="submit" disabled={isSubmitting} className="btn btn-spark ml-auto">
                       {isSubmitting ? 'Submitting...' : 'Schedule Consultation'}
                     </button>
                   )}
                 </div>
 
                 {submitStatus === 'success' && (
-                  <div className="mt-5 p-4 bg-emerald-50 border border-emerald-300 text-emerald-700 rounded-lg text-sm">
+                  <div role="status" className="mt-5 rounded-xl border border-spark bg-spark-soft p-4 text-sm">
                     <i className="ri-checkbox-circle-fill mr-2"></i>
                     Thank you! We&apos;ll contact you shortly to confirm your consultation.
                   </div>
                 )}
                 {submitStatus === 'error' && (
-                  <div className="mt-5 p-4 bg-red-50 border border-red-300 text-red-700 rounded-lg text-sm">
+                  <div role="alert" className="mt-5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
                     <i className="ri-error-warning-fill mr-2"></i>
                     Something went wrong. Please try again or contact us directly.
                   </div>
@@ -270,8 +274,8 @@ export default function ContactSection() {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-gradient-to-br from-teal-700 to-emerald-700 rounded-3xl p-8 text-white sticky top-24">
-              <h3 className="text-xl font-bold mb-6">What Happens Next?</h3>
+            <div className="on-dark rounded-card bg-ink p-8 text-white lg:sticky lg:top-24">
+              <h3 className="text-xl font-normal mb-6">What Happens Next?</h3>
               <div className="space-y-5 mb-8">
                 {[
                   { icon: 'ri-phone-line', title: 'Confirmation Call', desc: "We'll call within 24 hours to confirm your consultation" },
@@ -279,28 +283,28 @@ export default function ContactSection() {
                   { icon: 'ri-file-list-3-line', title: 'Implementation Plan', desc: 'Complete roadmap with timeline and investment details' }
                 ].map((s, idx) => (
                   <div key={idx} className="flex gap-4">
-                    <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-white/10 text-spark flex items-center justify-center flex-shrink-0">
                       <i className={`${s.icon} text-xl`}></i>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm mb-0.5">{s.title}</h4>
-                      <p className="text-xs text-teal-100">{s.desc}</p>
+                      <h4 className="font-medium text-sm mb-0.5">{s.title}</h4>
+                      <p className="text-xs text-mist">{s.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="border-t border-white/20 pt-5 space-y-3">
-                <h4 className="font-semibold text-sm mb-3">Or Contact Us Directly</h4>
-                <a href="tel:+917826019010" className="flex items-center gap-3 text-white hover:text-teal-100 transition-all cursor-pointer text-sm">
+              <div className="border-t border-white/15 pt-5 space-y-3">
+                <h4 className="font-medium text-sm mb-3">Or Contact Us Directly</h4>
+                <a href="tel:+917826019010" className="flex items-center gap-3 transition-colors hover:text-spark text-sm break-all">
                   <i className="ri-phone-fill text-lg"></i><span>+91 7826019010</span>
                 </a>
-                <a href="mailto:info@stemforgetechlabs.in" className="flex items-center gap-3 text-white hover:text-teal-100 transition-all cursor-pointer text-sm">
+                <a href="mailto:info@stemforgetechlabs.in" className="flex items-center gap-3 transition-colors hover:text-spark text-sm break-all">
                   <i className="ri-mail-fill text-lg"></i><span>info@stemforgetechlabs.in</span>
                 </a>
-                <a href="https://wa.me/917826019010" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white hover:text-teal-100 transition-all cursor-pointer text-sm">
+                <a href="https://wa.me/917826019010" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition-colors hover:text-spark text-sm break-all">
                   <i className="ri-whatsapp-fill text-lg"></i><span>WhatsApp Us</span>
                 </a>
-                <div className="text-xs text-teal-100 mt-3">
+                <div className="text-xs text-mist mt-3">
                   <strong>Office Hours:</strong><br />
                   Mon–Fri: 9:00 AM – 6:00 PM<br />
                   Sat: 10:00 AM – 4:00 PM
@@ -311,25 +315,26 @@ export default function ContactSection() {
         </div>
 
         {/* Contact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-          <a href="https://wa.me/917826019010" target="_blank" rel="noopener noreferrer" className="bg-emerald-500 text-white rounded-2xl p-6 hover:bg-emerald-600 transition-all cursor-pointer">
-            <i className="ri-whatsapp-fill text-2xl mb-2 block"></i>
-            <h4 className="text-base font-bold mb-1">Chat with Us</h4>
-            <p className="text-emerald-100 text-xs mb-2">Quick responses on WhatsApp</p>
-            <p className="font-semibold text-sm">+91 7826019010</p>
-          </a>
-          <a href="mailto:info@stemforgetechlabs.in" className="bg-teal-600 text-white rounded-2xl p-6 hover:bg-teal-700 transition-all cursor-pointer">
-            <i className="ri-mail-fill text-2xl mb-2 block"></i>
-            <h4 className="text-base font-bold mb-1">Email Us</h4>
-            <p className="text-teal-100 text-xs mb-2">Send detailed inquiry</p>
-            <p className="font-semibold text-sm">info@stemforgetechlabs.in</p>
-          </a>
-          <a href="tel:+917826019010" className="bg-orange-500 text-white rounded-2xl p-6 hover:bg-orange-600 transition-all cursor-pointer">
-            <i className="ri-phone-fill text-2xl mb-2 block"></i>
-            <h4 className="text-base font-bold mb-1">Call Us</h4>
-            <p className="text-orange-100 text-xs mb-2">Speak to our consultant</p>
-            <p className="font-semibold text-sm">+91 7826019010</p>
-          </a>
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {[
+            { href: 'https://wa.me/917826019010', external: true, icon: 'ri-whatsapp-fill', title: 'Chat with Us', desc: 'Quick responses on WhatsApp', value: '+91 7826019010' },
+            { href: 'mailto:info@stemforgetechlabs.in', icon: 'ri-mail-fill', title: 'Email Us', desc: 'Send detailed inquiry', value: 'info@stemforgetechlabs.in' },
+            { href: 'tel:+917826019010', icon: 'ri-phone-fill', title: 'Call Us', desc: 'Speak to our consultant', value: '+91 7826019010' },
+          ].map((card) => (
+            <a
+              key={card.title}
+              href={card.href}
+              {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="card card-lift block p-6"
+            >
+              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-spark-soft">
+                <i className={`${card.icon} text-xl`} aria-hidden="true"></i>
+              </span>
+              <h4 className="mb-1 font-display text-lg font-medium">{card.title}</h4>
+              <p className="mb-2 text-sm text-slate">{card.desc}</p>
+              <p className="break-all text-sm font-semibold text-amber-text">{card.value}</p>
+            </a>
+          ))}
         </div>
       </div>
     </section>

@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
 import HeroSection from './components/HeroSection';
+import SteamSpark from './components/SteamSpark';
+import ProgramRobot from './components/program-robot/ProgramRobot';
+import AskTheAI from './components/AskTheAI';
 import SolutionsShowcase from './components/SolutionsShowcase';
+import StudentsInAction from './components/StudentsInAction';
 import WhySTEMForge from './components/WhySTEMForge';
 import AboutSection from './components/AboutSection';
 import MissionVision from './components/MissionVision';
@@ -9,12 +13,13 @@ import StudentOutcomes from './components/StudentOutcomes';
 import TestimonialSection from './components/TestimonialSection';
 import ContactSection from './components/ContactSection';
 import Footer from '../../components/feature/Footer';
+import { scrollToSection } from '../../utils/scrollToSection';
 
 const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://example.com';
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = 'STEMForge Tech Labs | STEM, AI & Robotics Education for Schools';
+    document.title = 'STEMForge Tech Labs | STEAM, AI & Robotics Education for Schools';
 
     const setMeta = (name: string, content: string, attr = 'name') => {
       let el = document.querySelector(`meta[${attr}="${name}"]`);
@@ -26,15 +31,15 @@ export default function HomePage() {
       el.setAttribute('content', content);
     };
 
-    setMeta('description', 'STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI & Robotics programs, teacher training, and 12-month academic integration for future-ready education.');
+    setMeta('description', 'STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI & Robotics programs, teacher training, and 12-month academic integration for future-ready education.');
     setMeta('keywords', 'STEM education, AI robotics lab, school STEM integration, STEMForge Tech Labs');
     setMeta('robots', 'index, follow');
-    setMeta('og:title', 'STEMForge Tech Labs | STEM, AI & Robotics Education for Schools', 'property');
-    setMeta('og:description', 'STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI & Robotics programs, teacher training, and 12-month academic integration.', 'property');
+    setMeta('og:title', 'STEMForge Tech Labs | STEAM, AI & Robotics Education for Schools', 'property');
+    setMeta('og:description', 'STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI & Robotics programs, teacher training, and 12-month academic integration.', 'property');
     setMeta('og:url', `${SITE_URL}/`, 'property');
     setMeta('og:type', 'website', 'property');
-    setMeta('twitter:title', 'STEMForge Tech Labs | STEM, AI & Robotics Education for Schools');
-    setMeta('twitter:description', 'STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI & Robotics programs, teacher training, and 12-month academic integration.');
+    setMeta('twitter:title', 'STEMForge Tech Labs | STEAM, AI & Robotics Education for Schools');
+    setMeta('twitter:description', 'STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI & Robotics programs, teacher training, and 12-month academic integration.');
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -65,7 +70,7 @@ export default function HomePage() {
             '@type': 'ImageObject',
             url: `${SITE_URL}/favicon.png`,
           },
-          description: 'STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI & Robotics programs, teacher training, and 12-month academic integration for future-ready education.',
+          description: 'STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI & Robotics programs, teacher training, and 12-month academic integration for future-ready education.',
           sameAs: [],
         },
         {
@@ -79,8 +84,8 @@ export default function HomePage() {
           '@type': 'WebPage',
           '@id': `${SITE_URL}/#webpage`,
           url: `${SITE_URL}/`,
-          name: 'STEMForge Tech Labs | STEM, AI & Robotics Education for Schools',
-          description: 'STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI & Robotics programs, teacher training, and 12-month academic integration for future-ready education.',
+          name: 'STEMForge Tech Labs | STEAM, AI & Robotics Education for Schools',
+          description: 'STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI & Robotics programs, teacher training, and 12-month academic integration for future-ready education.',
           isPartOf: { '@id': `${SITE_URL}/#website` },
           about: { '@id': `${SITE_URL}/#organization` },
           dateModified: '2026-04-10',
@@ -90,12 +95,12 @@ export default function HomePage() {
           '@id': `${SITE_URL}/#edu-org`,
           name: 'STEMForge Tech Labs',
           url: SITE_URL,
-          description: 'Providing STEM, AI, and Robotics education solutions for schools across India.',
+          description: 'Providing STEAM, AI, and Robotics education solutions for schools across India.',
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
-            name: 'STEM Education Solutions',
+            name: 'STEAM Education Solutions',
             itemListElement: [
-              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'STEM Lab Setup' } },
+              { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'STEAM Lab Setup' } },
               { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI & Robotics Lab' } },
               { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Teacher Training' } },
               { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '12-Month Academic Integration' } },
@@ -112,24 +117,22 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const sectionId = sessionStorage.getItem('scrollToSection');
+    // Arriving from another page (session storage) or on a direct /#section link.
+    const sectionId = sessionStorage.getItem('scrollToSection') || window.location.hash.slice(1);
     if (sectionId) {
       sessionStorage.removeItem('scrollToSection');
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const offset = 80;
-          const top = el.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 100);
+      setTimeout(() => scrollToSection(sectionId), 100);
     }
   }, []);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen">
       <HeroSection />
+      <SteamSpark />
+      <ProgramRobot />
+      <AskTheAI />
       <SolutionsShowcase />
+      <StudentsInAction />
       <WhySTEMForge />
       <AboutSection />
       <MissionVision />

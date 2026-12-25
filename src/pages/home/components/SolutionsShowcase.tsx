@@ -1,89 +1,78 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import ImageNote from '@/components/feature/ImageNote';
+import stemLab from '@/assets/ai/home-stem-lab.webp';
+import aiRobotics from '@/assets/ai/home-ai-robotics.webp';
+import teacherTraining from '@/assets/ai/home-teacher-training.webp';
+import workshops from '@/assets/ai/home-workshops.webp';
+import { scrollToSection } from '@/utils/scrollToSection';
+
+// The pictures are AI-generated illustrations, not photos of STEMForge labs or students.
+const solutions = [
+  {
+    title: 'STEAM Lab Setup',
+    description: 'Complete infrastructure with hands-on learning modules',
+    image: stemLab,
+    alt: 'Students using microscopes and equipment at a long lab table',
+  },
+  {
+    title: 'AI & Robotics Lab',
+    description: 'Advanced technology integration for future-ready students',
+    image: aiRobotics,
+    alt: 'Students programming at screens beside robotic arms',
+  },
+  {
+    title: 'Teacher Training',
+    description: 'Comprehensive enablement programs for educators',
+    image: teacherTraining,
+    alt: 'Teachers assembling a small robot together in a lab',
+  },
+  {
+    title: 'Innovation Workshops',
+    description: 'Project-based learning and design thinking sessions',
+    image: workshops,
+    alt: 'Hands sketching ideas and building a prototype at a workshop table',
+  },
+];
 
 const SolutionsShowcase = () => {
-  const navigate = useNavigate();
-
-  const solutions = [
-    {
-      title: 'STEM Lab Setup',
-      description: 'Complete infrastructure with hands-on learning modules',
-      icon: 'ri-flask-line',
-      color: 'from-blue-500 to-cyan-500',
-    },
-    {
-      title: 'AI & Robotics Lab',
-      description: 'Advanced technology integration for future-ready students',
-      icon: 'ri-robot-line',
-      color: 'from-purple-500 to-pink-500',
-    },
-    {
-      title: 'Teacher Training',
-      description: 'Comprehensive enablement programs for educators',
-      icon: 'ri-user-star-line',
-      color: 'from-orange-500 to-red-500',
-    },
-    {
-      title: 'Innovation Workshops',
-      description: 'Project-based learning and design thinking sessions',
-      icon: 'ri-lightbulb-line',
-      color: 'from-green-500 to-teal-500',
-    },
-  ];
-
-  const handleContactClick = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      const offset = 80; // Account for fixed navbar
-      const top = contactSection.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Our Solutions
-          </h2>
-          <p className="text-base text-gray-600 max-w-3xl mx-auto">
-            Comprehensive STEM education solutions designed for Indian schools
-          </p>
-        </div>
-
-        {/* Solutions Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          {solutions.map((solution, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer"
-              onClick={() => navigate('/solutions')}
-            >
-              <div
-                className={`w-12 h-12 rounded-xl bg-gradient-to-br ${solution.color} flex items-center justify-center mb-5`}
-              >
-                <i className={`${solution.icon} text-2xl text-white`}></i>
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">
-                {solution.title}
-              </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {solution.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <div className="text-center">
-          <button
-            onClick={handleContactClick}
-            className="px-7 py-3 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-all shadow-xl hover:shadow-2xl"
-          >
+    <section id="solutions" className="section border-t border-line bg-paper">
+      <div className="wrap">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-14">
+          <div>
+            <h2 className="h2 mb-3">Our Solutions</h2>
+            <p className="lead">Comprehensive STEAM education solutions designed for Indian schools</p>
+          </div>
+          <button type="button" onClick={() => scrollToSection('contact')} className="btn btn-ink">
             Contact Us
           </button>
         </div>
+
+        <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-5">
+          {solutions.map((solution) => (
+            <li key={solution.title} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              <Link to="/solutions" className="card-lift group relative block overflow-hidden rounded-card border border-line bg-ink">
+                <img
+                  src={solution.image}
+                  alt={solution.alt}
+                  width={600}
+                  height={800}
+                  loading="lazy"
+                  className="aspect-[2/3] w-full object-cover transition duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink from-5% via-ink/60 via-35% to-transparent to-70%" />
+                <ImageNote className="left-3 top-3" />
+                <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-ink/55 text-white backdrop-blur transition-colors group-hover:bg-spark group-hover:text-ink">
+                  <i className="ri-arrow-right-line -rotate-45 text-lg" aria-hidden="true"></i>
+                </span>
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <h3 className="mb-1.5 text-xl font-medium">{solution.title}</h3>
+                  <p className="text-sm text-white/75">{solution.description}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,0 +1,5 @@
+rover.bin is derived from the TurtleBot3 Burger meshes in ROBOTIS-GIT/turtlebot3
+(turtlebot3_description/meshes), Copyright ROBOTIS CO., LTD., Apache License 2.0 (LICENSE.txt).
+Changes: meshes placed as in turtlebot3_burger.urdf, split into groups for an assembly
+animation, quantised to 0.01 mm and stored in a compact binary format. Recoloured at run time.
+"TurtleBot" is a trademark of Open Robotics. The website does not use the name.

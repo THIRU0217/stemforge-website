@@ -1,3 +1,5 @@
+import SectionHeading from '@/components/feature/SectionHeading';
+import CtaBand from '@/components/feature/CtaBand';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -16,8 +18,8 @@ export default function FAQSection() {
       category: 'Investment & ROI',
       questions: [
         {
-          q: 'What is the total investment required for STEM lab setup?',
-          a: 'The investment ranges from ₹8-25 Lakhs depending on the solution package (STEM Lab, AI & Robotics Lab, or combined). This includes complete infrastructure, equipment, software licenses, teacher training, and first-year support. We offer flexible payment terms and customizable packages based on your school\'s specific needs and budget.'
+          q: 'What is the total investment required for STEAM lab setup?',
+          a: 'The investment ranges from ₹8-25 Lakhs depending on the solution package (STEAM Lab, AI & Robotics Lab, or combined). This includes complete infrastructure, equipment, software licenses, teacher training, and first-year support. We offer flexible payment terms and customizable packages based on your school\'s specific needs and budget.'
         },
         {
           q: 'What is the expected ROI and timeline?',
@@ -38,7 +40,7 @@ export default function FAQSection() {
         },
         {
           q: 'What are the space requirements?',
-          a: 'A minimum of 800-1200 sq ft dedicated space is required for a standard STEM lab. The space should have adequate ventilation, electrical capacity (15-20 KW), and network connectivity. Our team conducts a detailed site assessment and provides specific recommendations based on your infrastructure.'
+          a: 'A minimum of 800-1200 sq ft dedicated space is required for a standard STEAM lab. The space should have adequate ventilation, electrical capacity (15-20 KW), and network connectivity. Our team conducts a detailed site assessment and provides specific recommendations based on your infrastructure.'
         },
         {
           q: 'Will it disrupt our regular academic schedule?',
@@ -51,7 +53,7 @@ export default function FAQSection() {
       questions: [
         {
           q: 'How does the curriculum align with CBSE/ICSE/State Boards?',
-          a: 'Our curriculum is specifically designed to complement and enhance your existing board curriculum. We map STEM activities to specific chapters and learning outcomes in Mathematics, Science, and Computer Science. All programs are NEP 2020 compliant and support competency-based learning frameworks.'
+          a: 'Our curriculum is specifically designed to complement and enhance your existing board curriculum. We map STEAM activities to specific chapters and learning outcomes in Mathematics, Science, and Computer Science. All programs are NEP 2020 compliant and support competency-based learning frameworks.'
         },
         {
           q: 'How are students assessed?',
@@ -64,7 +66,7 @@ export default function FAQSection() {
       questions: [
         {
           q: 'What training do teachers receive?',
-          a: 'Teachers undergo an intensive 40-hour initial training program covering STEM pedagogy, equipment operation, curriculum delivery, and assessment methods. This is followed by monthly professional development workshops, access to a resource library with 1000+ lesson plans, and 24/7 technical support. We also provide certification programs for career advancement.'
+          a: 'Teachers undergo an intensive 40-hour initial training program covering STEAM pedagogy, equipment operation, curriculum delivery, and assessment methods. This is followed by monthly professional development workshops, access to a resource library with 1000+ lesson plans, and 24/7 technical support. We also provide certification programs for career advancement.'
         },
         {
           q: 'What ongoing support is provided?',
@@ -94,59 +96,51 @@ export default function FAQSection() {
         },
         {
           q: 'Can we add more programs later?',
-          a: 'Yes, our partnership model is designed for scalability. You can start with a basic STEM lab and add AI & Robotics, Innovation Workshops, or Career Guidance programs as you grow. We offer upgrade packages and expansion options at preferential rates for existing partners. Many schools start small and expand based on student response and budget availability.'
+          a: 'Yes, our partnership model is designed for scalability. You can start with a basic STEAM lab and add AI & Robotics, Innovation Workshops, or Career Guidance programs as you grow. We offer upgrade packages and expansion options at preferential rates for existing partners. Many schools start small and expand based on student response and budget availability.'
         }
       ]
     }
   ];
 
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-xl text-gray-600">
-            Addressing principal concerns and common queries
-          </p>
-        </div>
+    <section className="section border-t border-line bg-white">
+      <div className="wrap !max-w-4xl">
+        <SectionHeading title="Frequently Asked Questions" lead="Addressing principal concerns and common queries" />
 
-        {/* FAQ Categories */}
-        <div className="space-y-8">
+        <div className="space-y-10">
           {faqs.map((category, catIdx) => (
-            <div key={catIdx}>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                <i className="ri-question-line text-blue-600"></i>
+            <div key={category.category}>
+              <h3 className="mb-4 flex items-center gap-3 text-xl font-normal">
+                <i className="ri-question-line" aria-hidden="true"></i>
                 {category.category}
               </h3>
-              <div className="space-y-4">
+              <div className="border-t border-line">
                 {category.questions.map((faq, faqIdx) => {
                   const globalIndex = faqs.slice(0, catIdx).reduce((acc, cat) => acc + cat.questions.length, 0) + faqIdx;
                   const isOpen = openIndex === globalIndex;
 
                   return (
-                    <div
-                      key={faqIdx}
-                      className="bg-white border-2 border-gray-200 rounded-xl overflow-hidden hover:border-blue-400 transition-all"
-                    >
-                      <button
-                        onClick={() => setOpenIndex(isOpen ? null : globalIndex)}
-                        className="w-full px-6 py-5 flex items-center justify-between text-left cursor-pointer hover:bg-gray-50 transition-all"
-                      >
-                        <span className="text-lg font-semibold text-gray-900 pr-4">{faq.q}</span>
-                        <i
-                          className={`${
-                            isOpen ? 'ri-subtract-line' : 'ri-add-line'
-                          } text-2xl text-blue-600 flex-shrink-0 transition-transform`}
-                        ></i>
-                      </button>
-                      {isOpen && (
-                        <div className="px-6 pb-6 pt-2">
-                          <p className="text-gray-700 leading-relaxed">{faq.a}</p>
-                        </div>
-                      )}
+                    <div key={faq.q} className="border-b border-line">
+                      <h4>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={`faq-${globalIndex}`}
+                          onClick={() => setOpenIndex(isOpen ? null : globalIndex)}
+                          className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold transition-colors hover:text-amber-text md:text-lg"
+                        >
+                          {faq.q}
+                          <span
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${isOpen ? 'bg-spark text-ink' : 'border border-line'}`}
+                            aria-hidden="true"
+                          >
+                            <i className={`${isOpen ? 'ri-subtract-line' : 'ri-add-line'} text-xl`}></i>
+                          </span>
+                        </button>
+                      </h4>
+                      <div id={`faq-${globalIndex}`} hidden={!isOpen} className="pb-6 pr-12">
+                        <p className="text-slate">{faq.a}</p>
+                      </div>
                     </div>
                   );
                 })}
@@ -155,20 +149,13 @@ export default function FAQSection() {
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="mt-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-center text-white">
-          <h3 className="text-3xl font-bold mb-4">Didn't Find Your Answer?</h3>
-          <p className="text-xl text-blue-100 mb-8">
-            Schedule a call with our academic consultant for personalized guidance
-          </p>
-          <a
-            href="/#contact"
-            onClick={goToConsultation}
-            className="inline-block px-8 py-4 bg-white text-blue-600 text-lg font-semibold rounded-lg hover:bg-gray-100 transition-all shadow-xl whitespace-nowrap cursor-pointer"
-          >
+        <CtaBand className="mt-16">
+          <h3 className="mb-3 text-2xl font-normal md:text-3xl">Didn't Find Your Answer?</h3>
+          <p className="mb-7">Schedule a call with our academic consultant for personalized guidance</p>
+          <a href="/#contact" onClick={goToConsultation} className="btn btn-ink">
             Schedule a Call
           </a>
-        </div>
+        </CtaBand>
       </div>
     </section>
   );

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import Navbar from '../../components/feature/Navbar';
 import Footer from '../../components/feature/Footer';
 import BackToTop from '../../components/feature/BackToTop';
 import SolutionsHero from './components/SolutionsHero';
+import SolutionsTabs from './components/SolutionsTabs';
 import STEMLab from './components/STEMLab';
 import AIRoboticsLab from './components/AIRoboticsLab';
 import InnovationWorkshops from './components/InnovationWorkshops';
@@ -13,7 +13,7 @@ const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://example.com';
 
 export default function Solutions() {
   useEffect(() => {
-    document.title = 'Our Solutions | STEMForge Tech Labs | STEM, AI & Robotics Education';
+    document.title = 'Our Solutions | STEMForge Tech Labs | STEAM, AI & Robotics Education';
 
     const setMeta = (name: string, content: string, attr = 'name') => {
       let el = document.querySelector(`meta[${attr}="${name}"]`);
@@ -25,15 +25,15 @@ export default function Solutions() {
       el.setAttribute('content', content);
     };
 
-    setMeta('description', 'Explore STEMForge comprehensive STEM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.');
+    setMeta('description', 'Explore STEMForge comprehensive STEAM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.');
     setMeta('keywords', 'STEM lab setup, AI robotics education, innovation workshops, teacher training, STEMForge solutions');
     setMeta('robots', 'index, follow');
-    setMeta('og:title', 'Our Solutions | STEMForge Tech Labs | STEM, AI & Robotics Education', 'property');
-    setMeta('og:description', 'Explore STEMForge comprehensive STEM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.', 'property');
+    setMeta('og:title', 'Our Solutions | STEMForge Tech Labs | STEAM, AI & Robotics Education', 'property');
+    setMeta('og:description', 'Explore STEMForge comprehensive STEAM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.', 'property');
     setMeta('og:url', `${SITE_URL}/solutions`, 'property');
     setMeta('og:type', 'website', 'property');
-    setMeta('twitter:title', 'Our Solutions | STEMForge Tech Labs | STEM, AI & Robotics Education');
-    setMeta('twitter:description', 'Explore STEMForge comprehensive STEM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.');
+    setMeta('twitter:title', 'Our Solutions | STEMForge Tech Labs | STEAM, AI & Robotics Education');
+    setMeta('twitter:description', 'Explore STEMForge comprehensive STEAM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.');
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -57,7 +57,7 @@ export default function Solutions() {
       '@id': `${SITE_URL}/solutions`,
       url: `${SITE_URL}/solutions`,
       name: 'Our Solutions | STEMForge Tech Labs',
-      description: 'Explore STEMForge comprehensive STEM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.',
+      description: 'Explore STEMForge comprehensive STEAM solutions: Lab setup, AI & Robotics programs, Innovation workshops, Career guidance, and Teacher training for schools.',
       dateModified: '2026-04-10',
       isPartOf: { '@type': 'WebSite', url: SITE_URL, name: 'STEMForge Tech Labs' },
       mainEntity: {
@@ -69,8 +69,8 @@ export default function Solutions() {
             position: 1,
             item: {
               '@type': 'Service',
-              name: 'STEM Lab Setup',
-              description: 'Complete STEM laboratory setup with modern equipment and curriculum alignment.',
+              name: 'STEAM Lab Setup',
+              description: 'Complete STEAM laboratory setup with modern equipment and curriculum alignment.',
               provider: { '@type': 'Organization', name: 'STEMForge Tech Labs' },
             },
           },
@@ -100,7 +100,7 @@ export default function Solutions() {
             item: {
               '@type': 'Service',
               name: 'Teacher Enablement',
-              description: 'Comprehensive teacher training programs for STEM education delivery.',
+              description: 'Comprehensive teacher training programs for STEAM education delivery.',
               provider: { '@type': 'Organization', name: 'STEMForge Tech Labs' },
             },
           },
@@ -140,9 +140,9 @@ export default function Solutions() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="min-h-screen bg-paper">
       <SolutionsHero />
+      <SolutionsTabs />
       <STEMLab />
       <AIRoboticsLab />
       <InnovationWorkshops />

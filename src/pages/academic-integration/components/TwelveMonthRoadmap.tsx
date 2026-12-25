@@ -1,10 +1,12 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import SectionHeading from '@/components/feature/SectionHeading';
+import Ticks from '@/components/feature/Ticks';
 export default function TwelveMonthRoadmap() {
   const quarters = [
     {
       quarter: 'Q1',
       title: 'Foundation & Setup',
-      bgColor: 'bg-[#4A7BFF]',
-      lightColor: 'bg-blue-50',
       months: [
         {
           month: 'Month 1',
@@ -32,7 +34,7 @@ export default function TwelveMonthRoadmap() {
         }
       ],
       deliverables: [
-        'Fully functional STEM lab',
+        'Fully functional STEAM lab',
         'Trained teaching staff',
         'Customized curriculum',
         'Safety certification'
@@ -43,8 +45,6 @@ export default function TwelveMonthRoadmap() {
     {
       quarter: 'Q2',
       title: 'Launch & Engagement',
-      bgColor: 'bg-[#00C853]',
-      lightColor: 'bg-green-50',
       months: [
         {
           month: 'Month 4',
@@ -83,8 +83,6 @@ export default function TwelveMonthRoadmap() {
     {
       quarter: 'Q3',
       title: 'Acceleration & Excellence',
-      bgColor: 'bg-[#9C27FF]',
-      lightColor: 'bg-purple-50',
       months: [
         {
           month: 'Month 7',
@@ -123,8 +121,6 @@ export default function TwelveMonthRoadmap() {
     {
       quarter: 'Q4',
       title: 'Showcase & Renewal',
-      bgColor: 'bg-[#FF6B00]',
-      lightColor: 'bg-orange-50',
       months: [
         {
           month: 'Month 10',
@@ -137,7 +133,7 @@ export default function TwelveMonthRoadmap() {
         {
           month: 'Month 11',
           activities: [
-            'Grand STEM exhibition',
+            'Grand STEAM exhibition',
             'Award ceremonies',
             'Media coverage and PR'
           ]
@@ -162,113 +158,109 @@ export default function TwelveMonthRoadmap() {
     }
   ];
 
+  const navigate = useNavigate();
+  const listRef = useRef<HTMLOListElement>(null);
+  /** How far the yellow line has travelled, and how many quarter markers it has passed. */
+  const [line, setLine] = useState({ height: 0, reached: 0 });
+
+  useEffect(() => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onScroll = () => {
+      const list = listRef.current!;
+      const box = list.getBoundingClientRect();
+      const height = still ? box.height : Math.min(box.height, Math.max(0, window.innerHeight * 0.65 - box.top));
+      const markers = [...list.querySelectorAll<HTMLElement>('[data-quarter]')];
+      setLine({ height, reached: markers.filter((m) => m.offsetTop + 24 <= height).length });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  const goToConsultation = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    sessionStorage.setItem('scrollToSection', 'contact');
+    navigate('/');
+  };
+
   return (
-    <section id="integration" className="py-24 bg-gradient-to-br from-white via-gray-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-block px-4 py-2 bg-blue-100 text-blue-700 text-sm font-semibold uppercase tracking-wider rounded-full mb-4">
-            Structured Academic Integration Timeline
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            12-Month Partnership Model
-          </h2>
-          <p className="text-base text-gray-600 max-w-3xl mx-auto">
-            Structured implementation with measurable milestones at every quarter
-          </p>
-        </div>
+    <section id="integration" className="section relative z-10 -mt-11 rounded-t-panel bg-paper">
+      <div className="wrap">
+        <SectionHeading
+          eyebrow="Structured Academic Integration Timeline"
+          title="12-Month Partnership Model"
+          lead="Structured implementation with measurable milestones at every quarter"
+        />
 
-        {/* Timeline */}
-        <div className="space-y-12">
+        <ol ref={listRef} className="relative space-y-8">
+          <li aria-hidden="true" className="absolute bottom-0 left-[18px] top-0 !mt-0 w-1 rounded-full bg-line sm:left-6" />
+          <li
+            aria-hidden="true"
+            data-progress
+            className="absolute left-[18px] top-0 !mt-0 w-1 rounded-full bg-spark sm:left-6"
+            style={{ height: line.height }}
+          />
           {quarters.map((quarter, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100"
-            >
-              {/* Quarter Header - Full width colored banner */}
-              <div className={`${quarter.bgColor} p-6 relative`}>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-xl font-bold text-white">{quarter.title}</h3>
-                  </div>
-                  {/* Quarter number badge in top-right */}
-                  <div className="bg-white/20 backdrop-blur-sm rounded-xl px-5 py-3 text-center">
-                    <div className="text-xl font-bold text-white">{quarter.quarter}</div>
-                  </div>
-                </div>
-              </div>
+            <li key={quarter.quarter} data-quarter className="pl-12 sm:pl-20">
+              <span
+                className={`absolute left-0 mt-4 flex h-10 w-10 items-center justify-center rounded-full border-2 font-display text-sm font-medium transition-colors sm:h-[52px] sm:w-[52px] sm:text-base ${
+                  idx < line.reached ? 'border-spark bg-spark' : 'border-line bg-white'
+                }`}
+              >
+                {quarter.quarter}
+              </span>
 
-              <div className="p-8">
-                {/* Monthly Timeline - Horizontal cards with flow arrows */}
-                <div className="flex flex-col lg:flex-row gap-4 mb-8">
-                  {quarter.months.map((monthData, mIdx) => (
-                    <div key={mIdx} className="flex items-center flex-1">
-                      {/* Month Card */}
-                      <div className="bg-white rounded-xl p-5 border border-gray-200 flex-1 shadow-sm">
-                        <div className="flex items-center gap-3 mb-4">
-                          {/* Circular numbered badge */}
-                          <div className={`w-8 h-8 rounded-full ${quarter.bgColor} flex items-center justify-center text-white font-bold text-sm`}>
+              <article className="card overflow-hidden">
+                <h3 className="border-b border-line px-5 py-5 text-xl font-normal md:px-8">{quarter.title}</h3>
+
+                <div className="p-5 md:p-8">
+                  <div className="mb-8 grid gap-6 lg:grid-cols-3">
+                    {quarter.months.map((monthData, mIdx) => (
+                      <div key={monthData.month}>
+                        <div className="mb-4 flex items-center gap-3">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
                             {mIdx + 1}
-                          </div>
-                          <h4 className="text-base font-bold text-gray-900">{monthData.month}</h4>
+                          </span>
+                          <h4 className="font-medium">{monthData.month}</h4>
                         </div>
-                        <ul className="space-y-2">
-                          {monthData.activities.map((activity, aIdx) => (
-                            <li key={aIdx} className="flex items-start gap-2 text-sm text-gray-700">
-                              <i className="ri-checkbox-circle-fill text-green-500 flex-shrink-0 mt-0.5"></i>
-                              <span>{activity}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      {/* Flow arrow between months */}
-                      {mIdx < quarter.months.length - 1 && (
-                        <div className="hidden lg:flex items-center justify-center px-3">
-                          <i className="ri-arrow-right-line text-2xl text-gray-400"></i>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Key Deliverables - Light blue/gray background with gift box icon */}
-                <div className="bg-slate-100 rounded-2xl p-6 mb-6">
-                  <h4 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
-                    <i className="ri-gift-line text-lg text-blue-600"></i>
-                    Key Deliverables
-                  </h4>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {quarter.deliverables.map((deliverable, dIdx) => (
-                      <div key={dIdx} className="bg-white rounded-lg p-4 text-center shadow-sm">
-                        <i className="ri-checkbox-circle-fill text-2xl text-green-500 mb-2"></i>
-                        <p className="text-sm font-medium text-gray-900">{deliverable}</p>
+                        <Ticks items={monthData.activities} className="text-sm text-slate" />
                       </div>
                     ))}
                   </div>
-                </div>
 
-                {/* Success Metric - Light green background bar with chart icon */}
-                {quarter.metric && (
-                  <div className="flex items-center justify-center gap-4 bg-green-100 rounded-xl p-4">
-                    <i className="ri-bar-chart-line text-3xl text-green-600"></i>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-gray-900">{quarter.metric}</div>
-                      <div className="text-sm text-gray-600">{quarter.metricLabel}</div>
-                    </div>
+                  <div className="rounded-2xl bg-paper p-5">
+                    <h4 className="mb-3 flex items-center gap-2 font-medium">
+                      <i className="ri-gift-line text-lg" aria-hidden="true"></i>
+                      Key Deliverables
+                    </h4>
+                    <ul className="flex flex-wrap gap-2">
+                      {quarter.deliverables.map((deliverable) => (
+                        <li key={deliverable} className="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium">
+                          {deliverable}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* CTA */}
-        <div className="mt-16 text-center">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-7 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all shadow-xl whitespace-nowrap cursor-pointer"
-          >
-            <i className="ri-download-line text-base"></i>
+                  {quarter.metric && (
+                    <div className="mt-4 flex items-center justify-center gap-4 rounded-2xl bg-ink p-5 text-white">
+                      <div className="font-display text-4xl font-normal text-spark">{quarter.metric}</div>
+                      <div className="text-sm text-mist">{quarter.metricLabel}</div>
+                    </div>
+                  )}
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-14 text-center">
+          <a href="/#contact" onClick={goToConsultation} className="btn btn-spark">
+            <i className="ri-download-line text-base" aria-hidden="true"></i>
             Download Complete Implementation Guide
           </a>
         </div>

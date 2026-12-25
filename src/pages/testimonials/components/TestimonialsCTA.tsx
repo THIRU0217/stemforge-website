@@ -94,11 +94,11 @@ export default function TestimonialsCTA() {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-br from-green-900 via-green-800 to-teal-900 relative overflow-hidden">
+    <section className="py-24 bg-gradient-to-br from-ink via-ink to-ink relative overflow-hidden">
       {/* Background Accents */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-teal-400/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-ink/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -110,13 +110,13 @@ export default function TestimonialsCTA() {
               <span className="text-white text-sm font-medium">Join Our Growing Institutions</span>
             </div>
 
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
+            <h2 className="text-3xl md:text-4xl font-normal text-white mb-6 leading-tight">
               Ready to Transform Your
-              <span className="text-green-300"> Institution?</span>
+              <span className="text-spark-soft"> Institution?</span>
             </h2>
 
-            <p className="text-base text-green-100 mb-8 leading-relaxed">
-              Join the growing community of schools, colleges, and corporations that have elevated their STEM education programs with STEMForge Tech Labs.
+            <p className="text-base text-spark-soft mb-8 leading-relaxed">
+              Join the growing community of schools, colleges, and corporations that have elevated their STEAM education programs with STEMForge Tech Labs.
             </p>
 
             {/* Trust Indicators */}
@@ -126,7 +126,7 @@ export default function TestimonialsCTA() {
                 { icon: "ri-customer-service-2-line", label: "24/7 Support" },
                 { icon: "ri-award-line", label: "Certified Programs" },
               ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-green-200">
+                <div key={idx} className="flex items-center gap-2 text-spark-soft">
                   <i className={`${item.icon} text-xl`}></i>
                   <span className="text-sm">{item.label}</span>
                 </div>
@@ -149,7 +149,7 @@ export default function TestimonialsCTA() {
                     <i className={`${stat.icon} text-xl text-white`}></i>
                   </div>
                   <div className="text-base font-bold text-white mb-1">{stat.value}</div>
-                  <div className="text-green-200 text-xs">{stat.label}</div>
+                  <div className="text-spark-soft text-xs">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -167,14 +167,14 @@ export default function TestimonialsCTA() {
           <div className="bg-white rounded-2xl p-8 shadow-2xl">
             {status === "success" ? (
               <div className="text-center py-10">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
-                  <i className="ri-check-double-line text-3xl text-emerald-600"></i>
+                <div className="w-16 h-16 rounded-full bg-spark-soft flex items-center justify-center mx-auto mb-4">
+                  <i className="ri-check-double-line text-3xl text-amber-text"></i>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">We Got Your Request!</h3>
+                <h3 className="text-xl font-normal text-gray-900 mb-2">We Got Your Request!</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">
                   Thank you for reaching out. Our team will contact you within <strong>30 minutes</strong> during business hours.
                 </p>
-                <div className="flex items-center justify-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3">
+                <div className="flex items-center justify-center gap-2 text-sm text-amber-text bg-spark-soft rounded-xl px-4 py-3">
                   <i className="ri-mail-check-line text-lg"></i>
                   A confirmation has been sent to your email.
                 </div>
@@ -188,7 +188,7 @@ export default function TestimonialsCTA() {
             ) : (
               <>
                 <div className="mb-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-1">Get a Free Consultation</h3>
+                  <h3 className="text-xl font-normal text-gray-900 mb-1">Get a Free Consultation</h3>
                   <p className="text-gray-500 text-sm">Fill in your details and we&apos;ll reach out within 30 minutes.</p>
                 </div>
 
@@ -221,7 +221,7 @@ export default function TestimonialsCTA() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Dr. Rajesh Kumar"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                      className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-ink transition-colors`}
                     />
                     {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                   </div>
@@ -238,7 +238,7 @@ export default function TestimonialsCTA() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="you@institution.edu"
-                        className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                        className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-ink transition-colors`}
                       />
                       {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                     </div>
@@ -253,7 +253,7 @@ export default function TestimonialsCTA() {
                         onChange={handleChange}
                         placeholder="10-digit mobile"
                         maxLength={10}
-                        className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.phone ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                        className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.phone ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-ink transition-colors`}
                       />
                       {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                     </div>
@@ -270,7 +270,7 @@ export default function TestimonialsCTA() {
                       value={formData.institution}
                       onChange={handleChange}
                       placeholder="e.g. St. Mary&apos;s Higher Secondary School"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.institution ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                      className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.institution ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-ink transition-colors`}
                     />
                     {errors.institution && <p className="text-red-500 text-xs mt-1">{errors.institution}</p>}
                   </div>
@@ -284,7 +284,7 @@ export default function TestimonialsCTA() {
                       name="role"
                       value={formData.role}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.role ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors bg-white cursor-pointer`}
+                      className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.role ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-ink transition-colors bg-white cursor-pointer`}
                     >
                       <option value="">Select your role</option>
                       <option value="Principal / Director">Principal / Director</option>
@@ -306,10 +306,10 @@ export default function TestimonialsCTA() {
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Tell us about your institution&apos;s STEM needs..."
+                      placeholder="Tell us about your institution&apos;s STEAM needs..."
                       rows={3}
                       maxLength={500}
-                      className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+                      className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-ink transition-colors resize-none"
                     />
                     <p className="text-xs text-gray-400 text-right">{formData.message.length}/500</p>
                   </div>
@@ -318,7 +318,7 @@ export default function TestimonialsCTA() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="w-full py-4 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap flex items-center justify-center gap-2 text-sm"
+                    className="w-full py-4 bg-ink text-white font-semibold rounded-xl hover:bg-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap flex items-center justify-center gap-2 text-sm"
                   >
                     {status === "submitting" ? (
                       <>
@@ -351,7 +351,7 @@ export default function TestimonialsCTA() {
         {/* Bottom Trust Bar */}
         <div className="mt-16 pt-8 border-t border-white/20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <p className="text-green-200 text-sm">
+            <p className="text-spark-soft text-sm">
               Trusted by leading educational institutions and corporations across India
             </p>
             <div className="flex items-center gap-8">

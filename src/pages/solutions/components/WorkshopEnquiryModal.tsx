@@ -127,7 +127,7 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[1100] flex items-center justify-center p-4"
       style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
       onClick={handleBackdropClick}
     >
@@ -137,24 +137,24 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
         style={{ animation: "modalSlideIn 0.25s ease-out" }}
       >
         {/* Modal Header */}
-        <div className="sticky top-0 bg-white z-10 px-8 pt-8 pb-4 border-b border-gray-100">
+        <div className="sticky top-0 bg-white z-10 px-8 pt-8 pb-4 border-b border-line">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors cursor-pointer"
+            className="absolute top-5 right-5 w-9 h-9 flex items-center justify-center rounded-full bg-paper hover:bg-paper transition-colors cursor-pointer"
           >
-            <i className="ri-close-line text-gray-600 text-lg"></i>
+            <i className="ri-close-line text-slate text-lg"></i>
           </button>
 
           <div className="flex items-center gap-3 mb-1">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-100">
-              <i className="ri-calendar-schedule-line text-orange-600 text-xl"></i>
+            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-spark-soft">
+              <i className="ri-calendar-schedule-line text-amber-text text-xl"></i>
             </div>
             <div>
-              <h3 className="text-xl font-bold text-gray-900">Schedule Workshop</h3>
-              <p className="text-sm text-orange-600 font-medium">{workshopTitle}</p>
+              <h3 className="text-xl font-normal text-ink">Schedule Workshop</h3>
+              <p className="text-sm text-amber-text font-medium">{workshopTitle}</p>
             </div>
           </div>
-          <p className="text-gray-500 text-sm mt-2">
+          <p className="text-slate text-sm mt-2">
             Fill in your details and our team will reach out within <strong>30 minutes</strong>.
           </p>
         </div>
@@ -163,20 +163,20 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
         <div className="px-8 py-6">
           {status === "success" ? (
             <div className="text-center py-8">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
-                <i className="ri-check-double-line text-3xl text-emerald-600"></i>
+              <div className="w-16 h-16 rounded-full bg-spark-soft flex items-center justify-center mx-auto mb-4">
+                <i className="ri-check-double-line text-3xl text-amber-text"></i>
               </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">Enquiry Submitted!</h4>
-              <p className="text-gray-600 text-sm leading-relaxed mb-4">
+              <h4 className="text-xl font-medium text-ink mb-2">Enquiry Submitted!</h4>
+              <p className="text-slate text-sm leading-relaxed mb-4">
                 Thank you for your interest in <strong>{workshopTitle}</strong>. Our team will contact you within 30 minutes during business hours.
               </p>
-              <div className="flex items-center justify-center gap-2 text-sm text-emerald-600 bg-emerald-50 rounded-xl px-4 py-3 mb-6">
+              <div className="flex items-center justify-center gap-2 text-sm text-amber-text bg-spark-soft rounded-xl px-4 py-3 mb-6">
                 <i className="ri-mail-check-line text-lg"></i>
                 A confirmation has been sent to your email.
               </div>
               <button
                 onClick={onClose}
-                className="px-6 py-3 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors cursor-pointer whitespace-nowrap"
+                className="px-6 py-3 bg-spark text-ink text-sm font-semibold rounded-xl hover:bg-[#E8B300] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Close
               </button>
@@ -202,18 +202,18 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
 
               {/* Workshop (pre-filled, read-only) */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Workshop</label>
+                <label className="block text-sm font-medium text-ink mb-1">Workshop</label>
                 <input
                   type="text"
                   value={workshopTitle}
                   readOnly
-                  className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 bg-orange-50 text-orange-700 font-medium focus:outline-none"
+                  className="w-full px-5 py-3 text-sm rounded-full border border-line bg-spark-soft text-ink font-medium focus:outline-none"
                 />
               </div>
 
               {/* Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-ink mb-1">
                   Full Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -222,7 +222,7 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. Dr. Rajesh Kumar"
-                  className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                  className={`w-full px-5 py-3 text-sm rounded-full border ${errors.name ? "border-red-400 bg-red-50" : "border-line"} focus:outline-none focus:border-ink transition-colors`}
                 />
                 {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
               </div>
@@ -230,7 +230,7 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
               {/* Email & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-ink mb-1">
                     Email <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -239,12 +239,12 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@institution.edu"
-                    className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                    className={`w-full px-5 py-3 text-sm rounded-full border ${errors.email ? "border-red-400 bg-red-50" : "border-line"} focus:outline-none focus:border-ink transition-colors`}
                   />
                   {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-ink mb-1">
                     Phone <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -254,7 +254,7 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
                     onChange={handleChange}
                     placeholder="10-digit mobile"
                     maxLength={10}
-                    className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.phone ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                    className={`w-full px-5 py-3 text-sm rounded-full border ${errors.phone ? "border-red-400 bg-red-50" : "border-line"} focus:outline-none focus:border-ink transition-colors`}
                   />
                   {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                 </div>
@@ -262,7 +262,7 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
 
               {/* Institution */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-ink mb-1">
                   Institution Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -271,21 +271,21 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
                   value={formData.institution}
                   onChange={handleChange}
                   placeholder="e.g. St. Mary&apos;s Higher Secondary School"
-                  className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.institution ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors`}
+                  className={`w-full px-5 py-3 text-sm rounded-full border ${errors.institution ? "border-red-400 bg-red-50" : "border-line"} focus:outline-none focus:border-ink transition-colors`}
                 />
                 {errors.institution && <p className="text-red-500 text-xs mt-1">{errors.institution}</p>}
               </div>
 
               {/* Role */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-ink mb-1">
                   Your Role <span className="text-red-500">*</span>
                 </label>
                 <select
                   name="role"
                   value={formData.role}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 text-sm rounded-xl border ${errors.role ? "border-red-400 bg-red-50" : "border-gray-200"} focus:outline-none focus:border-emerald-500 transition-colors bg-white cursor-pointer`}
+                  className={`w-full px-5 py-3 text-sm rounded-full border ${errors.role ? "border-red-400 bg-red-50" : "border-line"} focus:outline-none focus:border-ink transition-colors bg-white cursor-pointer`}
                 >
                   <option value="">Select your role</option>
                   <option value="Principal / Director">Principal / Director</option>
@@ -300,8 +300,8 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
 
               {/* Message */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Additional Requirements <span className="text-gray-400 text-xs">(Optional)</span>
+                <label className="block text-sm font-medium text-ink mb-1">
+                  Additional Requirements <span className="text-slate text-xs">(Optional)</span>
                 </label>
                 <textarea
                   name="message"
@@ -310,16 +310,16 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
                   placeholder="Tell us about your institution&apos;s needs, preferred dates, number of students..."
                   rows={3}
                   maxLength={500}
-                  className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+                  className="w-full px-4 py-3 text-sm rounded-xl border border-line focus:outline-none focus:border-ink transition-colors resize-none"
                 />
-                <p className="text-xs text-gray-400 text-right">{formData.message.length}/500</p>
+                <p className="text-xs text-slate text-right">{formData.message.length}/500</p>
               </div>
 
               {/* Submit */}
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-full py-4 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap flex items-center justify-center gap-2 text-sm"
+                className="w-full py-4 bg-spark text-ink font-semibold rounded-xl hover:bg-[#E8B300] transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap flex items-center justify-center gap-2 text-sm"
               >
                 {status === "submitting" ? (
                   <>
@@ -340,7 +340,7 @@ export default function WorkshopEnquiryModal({ isOpen, workshopTitle, onClose }:
                 </p>
               )}
 
-              <p className="text-xs text-gray-400 text-center">
+              <p className="text-xs text-slate text-center">
                 By submitting, you agree to be contacted by STEMForge Tech Labs. We respect your privacy.
               </p>
             </form>

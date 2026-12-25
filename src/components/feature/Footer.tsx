@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import STEMForgeLogo from './STEMForgeLogo';
+import logoStacked from '@/assets/brand/stemforge-stacked-on-dark.svg';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -30,7 +30,7 @@ export default function Footer() {
   };
 
   const solutionsLinks = [
-    { label: 'STEM Lab Setup', path: '/solutions', sectionId: 'stem-lab' },
+    { label: 'STEAM Lab Setup', path: '/solutions', sectionId: 'stem-lab' },
     { label: 'AI & Robotics Lab', path: '/solutions', sectionId: 'ai-robotics' },
     { label: 'Academic Integration', path: '/academic-integration' },
     { label: 'Innovation Workshops', path: '/solutions', sectionId: 'workshops' },
@@ -48,58 +48,42 @@ export default function Footer() {
       icon: 'ri-shield-check-fill',
       title: 'Quality Assured',
       subtitle: 'ISO 9001:2015',
-      color: 'from-emerald-500/20 to-emerald-600/10',
-      border: 'border-emerald-500/30',
-      iconColor: 'text-emerald-400',
     },
     {
       icon: 'ri-award-fill',
       title: 'STEM Certified',
       subtitle: 'Govt. Recognised',
-      color: 'from-amber-500/20 to-amber-600/10',
-      border: 'border-amber-500/30',
-      iconColor: 'text-amber-400',
     },
     {
       icon: 'ri-verified-badge-fill',
       title: 'NEP 2020 Aligned',
       subtitle: 'Ministry Approved',
-      color: 'from-sky-500/20 to-sky-600/10',
-      border: 'border-sky-500/30',
-      iconColor: 'text-sky-400',
     },
     {
       icon: 'ri-lock-fill',
       title: 'Data Secure',
       subtitle: 'SSL Encrypted',
-      color: 'from-violet-500/20 to-violet-600/10',
-      border: 'border-violet-500/30',
-      iconColor: 'text-violet-400',
     },
   ];
 
   return (
-    <footer className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-t-[40px] relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
-            backgroundSize: '40px 40px',
-          }}
-        ></div>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+    <footer className="on-dark relative overflow-hidden rounded-t-panel bg-ink text-white">
+      <div className="wrap py-16 lg:py-24">
+        <div className="mb-14 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="lg:col-span-1 md:col-span-2">
-            <STEMForgeLogo height={80} gradientId="footer-logo-grad" className="mb-4" />
-            <p className="text-sm text-gray-400 leading-relaxed mb-6">
-              Transforming schools into STEM innovation hubs and preparing students for tech-driven careers aligned with industry needs.
+          <div className="md:col-span-2 lg:col-span-5">
+            <img
+              src={logoStacked}
+              alt="STEMForge Tech Labs"
+              width={220}
+              height={240}
+              loading="lazy"
+              className="mb-6 h-auto w-[200px] lg:w-[220px]"
+            />
+            <p className="mb-8 max-w-[44ch] text-sm text-mist">
+              Transforming schools into STEAM innovation hubs and preparing students for tech-driven careers aligned with industry needs.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex gap-3">
               {[
                 { icon: 'ri-linkedin-fill', href: 'https://linkedin.com/company/stemforge-tech-labs', label: 'LinkedIn' },
                 { icon: 'ri-threads-fill', href: 'https://www.threads.com/@stemforgeofficial', label: 'Threads' },
@@ -112,90 +96,60 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-10 h-10 flex items-center justify-center bg-white/10 rounded-lg hover:bg-emerald-600 transition-all cursor-pointer"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-spark hover:bg-spark hover:text-ink"
                 >
-                  <i className={`${social.icon} text-xl`}></i>
+                  <i className={`${social.icon} text-xl`} aria-hidden="true"></i>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Solutions Column */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
-              Solutions
-            </h3>
-            <ul className="space-y-3">
-              {solutionsLinks.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.sectionId ? `${item.path}#${item.sectionId}` : item.path}
-                    onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
-                    className="text-white hover:text-emerald-400 transition-all hover:translate-x-1 inline-block cursor-pointer"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company Column */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
-              Company
-            </h3>
-            <ul className="space-y-3">
-              {companyLinks.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.sectionId ? `${item.path}#${item.sectionId}` : item.path}
-                    onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
-                    className="text-white hover:text-emerald-400 transition-all hover:translate-x-1 inline-block cursor-pointer"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {[
+            { heading: 'Solutions', links: solutionsLinks, span: 'lg:col-span-2' },
+            { heading: 'Company', links: companyLinks, span: 'lg:col-span-2' },
+          ].map((column) => (
+            <div key={column.heading} className={column.span}>
+              <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.14em] text-mist">{column.heading}</h3>
+              <ul className="space-y-3">
+                {column.links.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.sectionId ? `${item.path}#${item.sectionId}` : item.path}
+                      onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
+                      className="inline-block text-sm text-white transition-colors hover:text-spark"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           {/* Contact Column */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
-              Get Started
-            </h3>
+          <div className="lg:col-span-3">
+            <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.14em] text-mist">Get Started</h3>
             <div className="space-y-4">
-              <a
-                href="mailto:info@stemforgetechlabs.in"
-                className="text-emerald-400 hover:text-emerald-300 block cursor-pointer"
-              >
+              <a href="mailto:info@stemforgetechlabs.in" className="block break-words text-sm text-spark hover:underline">
                 info@stemforgetechlabs.in
               </a>
-              <p className="text-sm text-gray-400 leading-relaxed">
-                Puducherry, India
-              </p>
+              <p className="text-sm text-mist">Puducherry, India</p>
             </div>
           </div>
         </div>
 
         {/* Trust & Certification Badges */}
-        <div className="border-t border-white/10 pt-10 mb-8">
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-gray-500 mb-6">
+        <div className="mb-10 border-t border-white/10 pt-10">
+          <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.14em] text-mist">
             Trusted, Certified &amp; Recognised
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {trustBadges.map((badge) => (
-              <div
-                key={badge.title}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-br ${badge.color} border ${badge.border} backdrop-blur-sm`}
-              >
-                <div className={`w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 shrink-0`}>
-                  <i className={`${badge.icon} text-xl ${badge.iconColor}`}></i>
-                </div>
+              <div key={badge.title} className="flex items-center gap-3 rounded-2xl border border-white/10 px-4 py-4">
+                <i className={`${badge.icon} text-2xl text-spark`} aria-hidden="true"></i>
                 <div>
-                  <p className="text-sm font-semibold text-white leading-tight">{badge.title}</p>
-                  <p className="text-xs text-gray-400 leading-tight mt-0.5">{badge.subtitle}</p>
+                  <p className="text-sm font-semibold leading-tight">{badge.title}</p>
+                  <p className="mt-0.5 text-xs leading-tight text-mist">{badge.subtitle}</p>
                 </div>
               </div>
             ))}
@@ -204,16 +158,14 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-gray-400">
-              © {currentYear} STEMForge Tech Labs. All rights reserved.
-            </p>
-            <div className="flex items-center gap-4 text-sm text-gray-400">
-              <a href="#" className="hover:text-white cursor-pointer whitespace-nowrap transition-colors">Privacy Policy</a>
-              <span className="text-gray-600">|</span>
-              <a href="#" className="hover:text-white cursor-pointer whitespace-nowrap transition-colors">Terms of Service</a>
-              <span className="text-gray-600">|</span>
-              <a href="#" className="hover:text-white cursor-pointer whitespace-nowrap transition-colors">Sitemap</a>
+          <div className="flex flex-col items-center justify-between gap-4 text-sm text-mist sm:flex-row">
+            <p>© {currentYear} STEMForge Tech Labs. All rights reserved.</p>
+            <div className="flex items-center gap-4">
+              <a href="#" className="whitespace-nowrap transition-colors hover:text-white">Privacy Policy</a>
+              <span aria-hidden="true">|</span>
+              <a href="#" className="whitespace-nowrap transition-colors hover:text-white">Terms of Service</a>
+              <span aria-hidden="true">|</span>
+              <a href="#" className="whitespace-nowrap transition-colors hover:text-white">Sitemap</a>
             </div>
           </div>
         </div>

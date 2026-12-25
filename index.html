@@ -2,32 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0E1116" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>STEMForge Tech Labs | STEM, AI &amp; Robotics Education for Schools</title>
-    <meta name="description" content="STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI &amp; Robotics programs, teacher training, and 12-month academic integration for future-ready education." />
+    <title>STEMForge Tech Labs | STEAM, AI &amp; Robotics Education for Schools</title>
+    <meta name="description" content="STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI &amp; Robotics programs, teacher training, and 12-month academic integration for future-ready education." />
     <meta name="keywords" content="STEM education, AI robotics lab, school STEM integration, STEMForge Tech Labs" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://example.com/" />
     <meta name="last-modified" content="2026-04-10" />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="STEMForge Tech Labs | STEM, AI &amp; Robotics Education for Schools" />
-    <meta property="og:description" content="STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI &amp; Robotics programs, teacher training, and 12-month academic integration for future-ready education." />
+    <meta property="og:title" content="STEMForge Tech Labs | STEAM, AI &amp; Robotics Education for Schools" />
+    <meta property="og:description" content="STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI &amp; Robotics programs, teacher training, and 12-month academic integration for future-ready education." />
     <meta property="og:url" content="https://example.com/" />
     <meta property="og:site_name" content="STEMForge Tech Labs" />
+    <meta property="og:image" content="https://stemforgetechlabs.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="STEMForge Tech Labs | STEM, AI &amp; Robotics Education for Schools" />
-    <meta name="twitter:description" content="STEMForge Tech Labs empowers schools with cutting-edge STEM labs, AI &amp; Robotics programs, teacher training, and 12-month academic integration." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css">
+    <meta name="twitter:image" content="https://stemforgetechlabs.com/og-image.png" />
+    <meta name="twitter:title" content="STEMForge Tech Labs | STEAM, AI &amp; Robotics Education for Schools" />
+    <meta name="twitter:description" content="STEMForge Tech Labs empowers schools with cutting-edge STEAM labs, AI &amp; Robotics programs, teacher training, and 12-month academic integration." />
     <meta name="google-site-verification" content="p3smZREIC_R9sGkhi_9NJjZVb7ZD5bS3CRIN2SL7aEw" />
-</head>
+    <script>
+      // The loader shows on the first visit only, and never when reduced motion is asked for.
+      try {
+        if (!localStorage.getItem('stemforge-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          localStorage.setItem('stemforge-seen', '1');
+          document.documentElement.classList.add('first-visit');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      #loader { display: none; }
+      .first-visit #loader { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: #0e1116; animation: loader-out 0.2s ease 0.7s forwards; }
+      #loader svg { width: 88px; fill: #ffc502; }
+      #loader path { animation: loader-shape 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; transform-origin: 1000px 760px; }
+      #loader path:nth-child(2) { animation-delay: 0.08s; }
+      #loader path:nth-child(3) { animation-delay: 0.16s; }
+      #loader path:nth-child(4) { animation-delay: 0.24s; }
+      #loader path:nth-child(5) { animation-delay: 0.32s; }
+      @keyframes loader-shape { from { opacity: 0; transform: scale(1.35); } }
+      @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+    </style>
+  <link rel="preload" href="/src/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
   <body>
+    <div id="loader" aria-hidden="true">
+      <svg viewBox="550 253 900 1014">
+        <path d="M1031.17,555.31c-20.33,12.39-45.86,11.44-64.92-1.64-9.57-6.57-11.63-14.54-12.75-25.71l-21.55-214.14c-4.39-20.16,3.39-37.17,21.33-47.72,54.14-31.84,117.98,3.22,115.08,33.45l-21.97,228.45c-1.14,11.9-4.16,20.57-15.22,27.32Z" />
+        <path d="M1216.54,686.89c-23.49,10.64-58.52-21.67-56.25-58.06.61-9.79,4.7-16.81,12.45-22.38l189.58-136.07c11.65-8.36,27.81-4.43,39.34,1.84,31.68,17.25,50.86,52.08,47.33,87.26-2.01,20.06-14.62,28.71-30.9,36.09l-201.56,91.31Z" />
+        <path d="M1448.02,954.76c7.66,37.49-16.69,80.9-52.01,95.4-12.8,5.26-25.42,4.93-37.04-3.38l-188.82-135.07c-18.4-13.16-12.67-57.6,21.53-76.74,9.1-5.09,17.65-4.99,27.17-.72l203.91,91.68c13.47,5.24,22.6,14.55,25.26,28.83Z" />
+        <path d="M1053.31,1247.92c-30.56,24.38-75.64,24.12-106.51.69-10.63-8.07-16.67-21-15.46-33.3l4.11-41.9,18.76-192.35c6.45-14.27,18.42-22.09,33.54-24.28,23.73-5.78,55.38,7.41,57.39,27.3l23.1,228.34c1.45,14.34-2.79,25.82-14.93,35.5Z" />
+        <path d="M600.59,1045.51c-29.92-15.41-47.31-44.75-50-77.59,1.07-13.79,3.41-33.13,17.81-40.32,198.61-8.13,327.7-107.06,325.35-176.81-2.29-67.97-130.91-153.38-316.28-157.65-23.45-7.69-29.74-31.96-25.82-55.78,8.05-48.8,57.39-86.89,88.85-65.96l282.75,188.07,43.55,29.5c22.97,18.1,33.72,44.3,32.46,73.53-1.19,27.48-15.12,53.22-38.54,68.66l-73.81,48.68-246.01,164.85c-11.52,7.72-27.33,7.52-40.32.82Z" />
+      </svg>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -94,11 +94,11 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[1100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
       <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-all cursor-pointer"
+          className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center text-slate hover:text-slate hover:bg-paper rounded-full transition-all cursor-pointer"
         >
           <i className="ri-close-line text-2xl"></i>
         </button>
@@ -107,41 +107,41 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
           {!isSuccess ? (
             <>
               <div className="mb-8">
-                <div className="w-16 h-16 flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl mb-4">
-                  <i className="ri-file-download-line text-3xl text-white"></i>
+                <div className="w-16 h-16 flex items-center justify-center bg-spark rounded-2xl mb-4">
+                  <i className="ri-file-download-line text-3xl text-ink"></i>
                 </div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-3">
+                <h2 className="text-3xl font-normal text-ink mb-3">
                   Download Implementation Guide
                 </h2>
-                <p className="text-gray-600 text-lg">
-                  Get our comprehensive 50+ page guide covering complete STEM lab setup, curriculum integration, and implementation roadmap.
+                <p className="text-slate text-lg">
+                  Get our comprehensive 50+ page guide covering complete STEAM lab setup, curriculum integration, and implementation roadmap.
                 </p>
               </div>
 
-              <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6 mb-8">
-                <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <i className="ri-file-text-line text-blue-600"></i>
+              <div className="bg-paper rounded-xl p-6 mb-8">
+                <h3 className="font-normal text-ink mb-3 flex items-center gap-2">
+                  <i className="ri-file-text-line text-amber-text"></i>
                   What's Inside:
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-700">
+                <ul className="space-y-2 text-sm text-ink">
                   <li className="flex items-start gap-2">
-                    <i className="ri-check-line text-green-600 mt-0.5"></i>
+                    <i className="ri-check-line text-amber-text mt-0.5"></i>
                     <span>Complete 12-month implementation timeline</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <i className="ri-check-line text-green-600 mt-0.5"></i>
+                    <i className="ri-check-line text-amber-text mt-0.5"></i>
                     <span>Lab setup specifications & equipment list</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <i className="ri-check-line text-green-600 mt-0.5"></i>
+                    <i className="ri-check-line text-amber-text mt-0.5"></i>
                     <span>Curriculum mapping for CBSE/ICSE/State boards</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <i className="ri-check-line text-green-600 mt-0.5"></i>
+                    <i className="ri-check-line text-amber-text mt-0.5"></i>
                     <span>Teacher training modules & certification paths</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <i className="ri-check-line text-green-600 mt-0.5"></i>
+                    <i className="ri-check-line text-amber-text mt-0.5"></i>
                     <span>Student assessment frameworks & rubrics</span>
                   </li>
                 </ul>
@@ -150,7 +150,7 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-ink mb-2">
                       School Name *
                     </label>
                     <input
@@ -159,13 +159,13 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                       value={formData.schoolName}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-3 border border-line rounded-lg focus:ring-2 focus:ring-ink focus:border-transparent text-sm"
                       placeholder="Enter school name"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-ink mb-2">
                       Principal Name *
                     </label>
                     <input
@@ -174,13 +174,13 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                       value={formData.principalName}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-3 border border-line rounded-lg focus:ring-2 focus:ring-ink focus:border-transparent text-sm"
                       placeholder="Enter your name"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-ink mb-2">
                       Email Address *
                     </label>
                     <input
@@ -189,13 +189,13 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-3 border border-line rounded-lg focus:ring-2 focus:ring-ink focus:border-transparent text-sm"
                       placeholder="principal@school.edu"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-ink mb-2">
                       Phone Number *
                     </label>
                     <input
@@ -204,13 +204,13 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-3 border border-line rounded-lg focus:ring-2 focus:ring-ink focus:border-transparent text-sm"
                       placeholder="+91 7826019010"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-ink mb-2">
                       Board Affiliation *
                     </label>
                     <select
@@ -218,7 +218,7 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                       value={formData.board}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm cursor-pointer"
+                      className="w-full px-4 py-3 border border-line rounded-lg focus:ring-2 focus:ring-ink focus:border-transparent text-sm cursor-pointer"
                     >
                       <option value="">Select board</option>
                       <option value="CBSE">CBSE</option>
@@ -230,7 +230,7 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-ink mb-2">
                       Student Strength *
                     </label>
                     <select
@@ -238,7 +238,7 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                       value={formData.studentStrength}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm cursor-pointer"
+                      className="w-full px-4 py-3 border border-line rounded-lg focus:ring-2 focus:ring-ink focus:border-transparent text-sm cursor-pointer"
                     >
                       <option value="">Select range</option>
                       <option value="Under 500">Under 500</option>
@@ -252,7 +252,7 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer"
+                  className="w-full py-4 bg-spark text-ink font-semibold rounded-lg hover:bg-[#E8B300] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center justify-center gap-2">
@@ -267,23 +267,23 @@ export default function ImplementationGuideModal({ isOpen, onClose }: Implementa
                   )}
                 </button>
 
-                <p className="text-xs text-gray-500 text-center">
+                <p className="text-xs text-slate text-center">
                   By downloading, you agree to receive updates about STEMForge programs
                 </p>
               </form>
             </>
           ) : (
             <div className="py-12 text-center">
-              <div className="w-20 h-20 flex items-center justify-center bg-green-100 rounded-full mx-auto mb-6">
-                <i className="ri-check-line text-4xl text-green-600"></i>
+              <div className="w-20 h-20 flex items-center justify-center bg-spark-soft rounded-full mx-auto mb-6">
+                <i className="ri-check-line text-4xl text-amber-text"></i>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-3">
+              <h3 className="text-2xl font-normal text-ink mb-3">
                 Download Starting!
               </h3>
-              <p className="text-gray-600 mb-6">
+              <p className="text-slate mb-6">
                 Your implementation guide is being downloaded. Check your downloads folder.
               </p>
-              <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
+              <div className="flex items-center justify-center gap-2 text-sm text-slate">
                 <i className="ri-mail-line"></i>
                 <span>A copy has also been sent to your email</span>
               </div>
