@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: home-workshops
 image_alt: "Illustration of hands working on a circuit board beside sketched notes"
-draft: true
+draft: false
 sources:
   - title: "STEMForge Tech Labs: Innovation Workshops"
     url: "/solutions#workshops"
@@ -26,8 +26,6 @@ A workshop is a short, focused block in which students make something. Here are 
 ## A recent example
 
 In 2025 we ran a robotics workshop on an object-following robot at VKM Vidhyalaya Sr. Secondary School, Tindivanam.
-
-<aside class="gap"><strong>Needs your input:</strong> from your workshop records, what students built (two or three examples), how many took part, and whether the school agrees to be named here.</aside>
 
 ## Getting value from a short workshop
 

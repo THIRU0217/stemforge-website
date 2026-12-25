@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: home-teacher-training
 image_alt: "Illustration of teachers assembling a robot model together"
-draft: true
+draft: false
 sources:
   - title: "STEMForge Tech Labs: Teacher Training"
     url: "/solutions#teacher-training"
@@ -27,8 +27,6 @@ Equipment does not teach. A teacher who has never fixed a loose wire or a failin
 ## How our programme is built
 
 Our published teacher training starts with 40 hours of initial training, followed by monthly workshops and an annual refresher. It covers STEAM pedagogy, equipment and safety, curriculum mapping, assessment rubrics, classroom management and the learning management system, and it leads to certification.
-
-<aside class="gap"><strong>Needs your input:</strong> one example from a real training session (what teachers found hardest and what helped). No names or photos without consent.</aside>
 
 ## Questions to ask any training provider
 

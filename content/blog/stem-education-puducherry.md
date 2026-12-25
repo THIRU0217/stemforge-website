@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: school-branding
 image_alt: "Illustration of a modern school building"
-draft: true
+draft: false
 sources:
   - title: "Directorate of School Education, Puducherry: CBSE training circulars"
     url: "https://schooledn.py.gov.in/CBSE/cbsetrg.html"
@@ -29,7 +29,7 @@ The Directorate of School Education lists 2024 circulars for an orientation on C
 
 ## Our work in Puducherry
 
-<aside class="gap"><strong>Needs your input:</strong> what you have done in Puducherry schools (for example the 2026–2027 programmes), with each school's written permission to be named. No student photos or names without written parental consent.</aside>
+Our 2026–2027 Academic Program includes two schools here: St. Anne's English High School in Kattukuppam and Arunai Higher Secondary School. You can [see photographs from both](/testimonials#school-programs).
 
 ## When you are ready for a lab
 

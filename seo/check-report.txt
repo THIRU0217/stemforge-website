@@ -1,5 +1,5 @@
 
-Checked folder: build with drafts included
+Checked folder: production build
 
 KEYWORDS
  1  WAITING composite skill lab setup for CBSE schools
@@ -16,13 +16,13 @@ KEYWORDS
       linked from: composite-skill-lab-equipment-cost
  5  OK      STEM lab setup for schools
       -> /solutions#stem-lab [200]
-      linked from: plan-school-stem-robotics-lab  (draft only)
+      linked from: plan-school-stem-robotics-lab
  6  OK      STEAM lab setup for schools
       -> /solutions#stem-lab [200]
       linked from: nep-2020-steam-experiential-learning
  7  OK      robotics lab setup for schools
       -> /solutions#ai-robotics [200]
-      linked from: plan-school-stem-robotics-lab  (draft only)
+      linked from: plan-school-stem-robotics-lab
  8  OK      AI lab setup for schools
       -> /solutions#ai-robotics [200]
       linked from: ai-in-schools-around-the-world
@@ -31,25 +31,25 @@ KEYWORDS
       linked from: ai-in-schools-around-the-world
 10  OK      STEM lab setup company in India
       -> /#solutions [200]
-      linked from: plan-school-stem-robotics-lab  (draft only)
+      linked from: plan-school-stem-robotics-lab
 11  WAITING robotics lab setup in Tamil Nadu
       -> /solutions#ai-robotics [200]  (wanted /locations/tamil-nadu/#robotics-lab, held until real projects and photos from Tamil Nadu)
       linked from: tn-spark-draft-ai-robotics-curriculum
 12  WAITING STEM lab setup in Puducherry
       -> /solutions#stem-lab [200]  (wanted /locations/puducherry/#stem-lab, held until real projects and photos from Puducherry)
-      linked from: stem-education-puducherry  (draft only)
+      linked from: stem-education-puducherry
 13  WAITING robotics lab setup in Pondicherry
       -> /solutions#ai-robotics [200]  (wanted /locations/puducherry/#robotics-lab, held until real projects and photos from Puducherry)
-      linked from: stem-education-puducherry  (draft only)
+      linked from: stem-education-puducherry
 14  OK      STEM education company in Puducherry
       -> /#about [200]
-      linked from: stem-education-puducherry  (draft only)
+      linked from: stem-education-puducherry
 15  OK      CBSE AI lab setup
       -> /solutions#ai-robotics [200]
       linked from: cbse-ct-ai-classes-3-8
 16  OK      robotics lab cost for schools
       -> /solutions#ai-robotics [200]
-      linked from: plan-school-stem-robotics-lab  (draft only)
+      linked from: plan-school-stem-robotics-lab
 17  WAITING AI lab for schools in Chennai
       -> /solutions#ai-robotics [200]  (wanted /locations/chennai/#ai-lab, held until real projects and photos from Chennai)
       linked from: tn-spark-expansion
@@ -73,25 +73,25 @@ KEYWORDS
       linked from: tn-spark-draft-ai-robotics-curriculum
 24  OK      robotics teacher training for schools
       -> /solutions#teacher-training [200]
-      linked from: teacher-training-stem-robotics-ai  (draft only)
+      linked from: teacher-training-stem-robotics-ai
 25  OK      AI training for school teachers
       -> /solutions#teacher-training [200]
       linked from: cbse-ct-ai-classes-3-8, teacher-training-stem-robotics-ai
 26  OK      STEM teacher training program
       -> /solutions#teacher-training [200]
-      linked from: teacher-training-stem-robotics-ai  (draft only)
+      linked from: teacher-training-stem-robotics-ai
 27  OK      robotics workshop for school students
       -> /solutions#workshops [200]
-      linked from: school-robotics-ai-workshops  (draft only)
+      linked from: school-robotics-ai-workshops
 28  OK      AI workshop for school students
       -> /solutions#workshops [200]
-      linked from: school-robotics-ai-workshops  (draft only)
+      linked from: school-robotics-ai-workshops
 29  OK      IoT workshop for students
       -> /solutions#workshops [200]
-      linked from: school-robotics-ai-workshops  (draft only)
+      linked from: school-robotics-ai-workshops
 30  OK      robotics hackathon for schools
       -> /solutions#workshops [200]
-      linked from: school-robotics-ai-workshops  (draft only)
+      linked from: school-robotics-ai-workshops
 31  OK      design thinking workshop for schools
       -> /solutions#workshops [200]
       linked from: nep-2020-steam-experiential-learning
@@ -121,10 +121,10 @@ published  5 keyword links  /blog/cbse-ct-ai-classes-3-8/
 published  5 keyword links  /blog/college-embedded-data-ai-skills/
 published  3 keyword links  /blog/composite-skill-lab-equipment-cost/
 published  5 keyword links  /blog/nep-2020-steam-experiential-learning/
-DRAFT      5 keyword links  needs your input  /blog/plan-school-stem-robotics-lab/
-DRAFT      5 keyword links  needs your input  /blog/school-robotics-ai-workshops/
-DRAFT      4 keyword links  needs your input  /blog/stem-education-puducherry/
-DRAFT      4 keyword links  needs your input  /blog/teacher-training-stem-robotics-ai/
+published  5 keyword links  /blog/plan-school-stem-robotics-lab/
+published  5 keyword links  /blog/school-robotics-ai-workshops/
+published  4 keyword links  /blog/stem-education-puducherry/
+published  4 keyword links  /blog/teacher-training-stem-robotics-ai/
 published  4 keyword links  /blog/tn-spark-draft-ai-robotics-curriculum/
 published  2 keyword links  /blog/tn-spark-expansion/
 

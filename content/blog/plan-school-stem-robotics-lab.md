@@ -8,7 +8,7 @@ updated: 2026-12-25
 author: STEMForge Tech Labs
 image: workshop-design
 image_alt: "Illustration of hands planning with sticky notes and building a circuit"
-draft: true
+draft: false
 sources:
   - title: "STEMForge Tech Labs: Solutions"
     url: "/solutions"
@@ -39,8 +39,6 @@ We plan 12 to 16 weeks: about 4 weeks for infrastructure, 2 weeks for teacher tr
 ## 6. What happens after installation?
 
 Ask who fixes broken kits, how soon, and at what cost.
-
-<aside class="gap"><strong>Needs your input:</strong> one or two real lessons from your own lab projects (what schools usually underestimate, and what you now check first). No school names without permission.</aside>
 
 ## Choosing a supplier
 
